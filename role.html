@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,900&family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -762,6 +762,189 @@
     .picker-list { display: flex; flex-direction: column; gap: 10px; }
     .picker-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--paper); border: 1.5px solid var(--rule); border-left: 5px solid var(--bfm-red); text-decoration: none; color: var(--ink); font-size: 17px; font-weight: 900; }
     .picker-link.state-side { border-left-color: var(--bfm-blue); }
+
+    /* ==========================================================================
+       MOBILE FRENCH NEWSPAPER BROADSHEET THEME (ACTIVATED IN FINALE PHASE!)
+       ========================================================================== */
+    .np-mobile-masthead {
+      display: none;
+    }
+
+    body[data-phase="finale"] {
+      background: #efe7d8;
+      background-image: radial-gradient(rgba(20, 18, 15, 0.045) 0.75px, transparent 0.75px);
+      background-size: 6px 6px;
+      color: #171513;
+    }
+
+    body[data-phase="finale"] .news-header {
+      background: #171513;
+      border-top-color: #c61b12;
+      border-bottom: 2px solid #171513;
+      padding: 8px 14px;
+    }
+
+    body[data-phase="finale"] .news-brand {
+      color: #f6f0e4;
+    }
+
+    body[data-phase="finale"] .news-brand strong {
+      background: #f6f0e4;
+      color: #171513;
+    }
+
+    body[data-phase="finale"] .hdr-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #f6f0e4;
+    }
+
+    body[data-phase="finale"] .news-main {
+      background: #faf5e8;
+      border-left: 1.5px solid #171513;
+      border-right: 1.5px solid #171513;
+      box-shadow: 0 8px 28px rgba(23, 21, 19, 0.16);
+      padding-top: 12px;
+      gap: 14px;
+    }
+
+    body[data-phase="finale"] .np-mobile-masthead {
+      display: block;
+      text-align: center;
+      border-bottom: 4px double #171513;
+      padding-bottom: 8px;
+      margin-bottom: 2px;
+    }
+
+    .np-m-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #554e45;
+      border-bottom: 1px solid #171513;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .np-m-title {
+      font-family: 'Instrument Serif', 'Noto Serif TC', Georgia, serif;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: #171513;
+    }
+
+    .np-m-sub {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #554e45;
+      margin-top: 3px;
+    }
+
+    body[data-phase="finale"] .result-head {
+      border-bottom: 2px solid #171513;
+    }
+
+    body[data-phase="finale"] .result-pill.finale {
+      background: #c61b12;
+      color: #ffffff;
+      border-radius: 0;
+    }
+
+    body[data-phase="finale"] .result-headline {
+      font-size: clamp(24px, 6.8vw, 31px);
+      color: #171513;
+    }
+
+    body[data-phase="finale"] .result-deck {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      color: #3f3a33;
+    }
+
+    body[data-phase="finale"] .mini-gauge-card {
+      background: #f3ecdc;
+      border: 1.5px solid #171513;
+      border-top-width: 4px;
+      border-radius: 0;
+    }
+
+    body[data-phase="finale"] .my-impact-card {
+      background: #f3ecdc;
+      color: #171513;
+      border: 1.5px solid #171513;
+      border-left: 5px solid #171513;
+      border-radius: 0;
+    }
+
+    body[data-phase="finale"] .my-impact-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      color: #171513;
+      font-size: 15px;
+    }
+
+    body[data-phase="finale"] .my-impact-lv {
+      background: #171513;
+      color: #faf5e8;
+      border-radius: 0;
+    }
+
+    body[data-phase="finale"] .impact-cell {
+      background: #faf5e8;
+      border: 1px solid #171513;
+      border-radius: 0;
+    }
+
+    body[data-phase="finale"] .impact-cell span {
+      color: #554e45;
+    }
+
+    body[data-phase="finale"] .impact-cell strong.good { color: #196b47; }
+    body[data-phase="finale"] .impact-cell strong.bad { color: #b81d13; }
+    body[data-phase="finale"] .impact-cell strong.flat { color: #554e45; }
+
+    body[data-phase="finale"] .superego-progress-wrap {
+      background: #faf5e8;
+      border: 1px solid #171513;
+      border-radius: 0;
+    }
+
+    body[data-phase="finale"] .sp-label { color: #171513; }
+    body[data-phase="finale"] .sp-track { background: #dfd6c3; }
+    body[data-phase="finale"] .sp-pct.high { color: #196b47; }
+    body[data-phase="finale"] .sp-pct.mid { color: #b56508; }
+    body[data-phase="finale"] .sp-pct.low { color: #b81d13; }
+
+    body[data-phase="finale"] .my-advice-box {
+      background: #faf5e8;
+      border: 1px solid #171513;
+      border-left: 4px solid #c61b12;
+      color: #171513;
+      border-radius: 0;
+    }
+
+    body[data-phase="finale"] .my-advice-box strong {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      color: #9e120c;
+    }
+
+    body[data-phase="finale"] .finale-trail-line {
+      color: #3f3a33;
+      border-top-color: #171513;
+    }
+
+    body[data-phase="finale"] .stance-section {
+      border-top: 2px double #171513;
+    }
+
+    body[data-phase="finale"] .stance-quote-block {
+      background: #f3ecdc;
+      border: 1px solid #171513;
+      border-left-width: 4px;
+    }
   </style>
 </head>
 <body data-phase="lobby">
@@ -891,20 +1074,51 @@
       };
       let bus = null;
 
-      // Scoped direct text edit mode
-      const EDIT_SEL = '.news-brand, .kicker-red, .side-tag, .stance-role-headline, .stance-label, .stance-main-text, .stance-pressure-line, .round-headline, .result-headline, .my-advice-box, .opt-lv, .opt-tag, .opt-title';
+      // Scoped direct text edit mode with localStorage persistence
+      const ROLE_EDIT_KEY = `oct2026_role_edits_${roleKey || 'picker'}`;
+      const EDIT_SEL = '.news-brand, .kicker-red, .side-tag, .stance-role-headline, .stance-label, .stance-main-text, .stance-pressure-line, .round-headline, .result-headline, .result-deck, .my-advice-box, .opt-lv, .opt-tag, .opt-title';
+
+      function loadRoleEdits() {
+        try { return JSON.parse(localStorage.getItem(ROLE_EDIT_KEY) || '{}'); } catch (e) { return {}; }
+      }
+
+      function saveRoleEdit(key, val) {
+        try {
+          const store = loadRoleEdits();
+          store[key] = val;
+          localStorage.setItem(ROLE_EDIT_KEY, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      function getRoleEditKey(el, idx) {
+        if (el.id) return `id_${el.id}`;
+        const opt = el.closest('.opt-card');
+        if (opt) return `opt_${opt.dataset.lv}_${el.className}`;
+        return `el_${idx}_${el.className}`;
+      }
+
+      function applyRoleEdits() {
+        const store = loadRoleEdits();
+        document.querySelectorAll(EDIT_SEL).forEach((el, idx) => {
+          const k = getRoleEditKey(el, idx);
+          if (store[k] !== undefined) el.textContent = store[k];
+        });
+      }
+
       const btnEdit = document.getElementById('btnEditText');
       btnEdit.addEventListener('click', () => {
         editMode = !editMode;
         document.body.classList.toggle('edit-text-mode', editMode);
         btnEdit.classList.toggle('active', editMode);
-        btnEdit.textContent = editMode ? '✓ 完成' : '✎ 改字';
-        document.querySelectorAll(EDIT_SEL).forEach((el) => {
+        btnEdit.textContent = editMode ? '✓ 已儲存' : '✎ 改字';
+        document.querySelectorAll(EDIT_SEL).forEach((el, idx) => {
           if (editMode) {
             el.setAttribute('contenteditable', 'true');
             el.setAttribute('spellcheck', 'false');
+            el.oninput = () => saveRoleEdit(getRoleEditKey(el, idx), el.textContent);
           } else {
             el.removeAttribute('contenteditable');
+            el.oninput = null;
           }
         });
       });
@@ -927,6 +1141,16 @@
       const isState = role.side === 'state';
 
       root.innerHTML = `
+        <!-- Mobile Newspaper Broadsheet Masthead (visible ONLY in Finale phase!) -->
+        <div class="np-mobile-masthead" aria-hidden="true">
+          <div class="np-m-meta">
+            <span>N° 2026-11 · ÉDITION SPÉCIALE</span>
+            <span>PARIS · NOVEMBRE 2026</span>
+          </div>
+          <div class="np-m-title">LA CHRONIQUE DE PARIS</div>
+          <div class="np-m-sub">巴黎紀事報 · 2026 年 11 月特別號</div>
+        </div>
+
         <!-- RESULT / FINALE SECTION: 3 Mini Arc Gauges + Personal % Contribution -->
         <section class="result-section" id="resultSection" aria-label="本回合指數與個人影響">
           <div class="result-head">
@@ -1445,6 +1669,7 @@
         bus.subscribe('state');
       }
 
+      applyRoleEdits();
       applyPhaseUI();
     })();
   </script>

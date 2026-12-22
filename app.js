@@ -74,6 +74,7 @@
       num: 1,
       date: '8 月底 — 9 月底',
       title: '封校浪潮與 9/29 全國大罷工',
+      brief: '馬約特省罷課蔓延至全法高中封校，賽納-聖但尼省 2/3 學校缺師資；9/29 公部門發動 150 場以上大罷工，逾百人被捕。',
       ticker: [
         '【8月底】馬約特省罷課蔓延至全法高中封校',
         '【9/29】公部門全國大罷工，全法逾 150 場示威、百人被捕',
@@ -84,6 +85,7 @@
       num: 2,
       date: '10 月上半',
       title: '少年重傷與拘留 7,950 人',
+      brief: '工會與學生串連遊行擴大，累計拘留 7,950 人（85.2% 未成年），朗斯與圖爾爆發少年重傷，各工會路線分歧浮現。',
       ticker: [
         '【10/14】全國累計拘留 7,950 人，85.2% 為未成年人',
         '【傷亡】朗斯 15 歲少年斷手、圖爾 16 歲少年右眼失明',
@@ -94,6 +96,7 @@
       num: 3,
       date: '10 月 17 日',
       title: '55 萬人上街、利摩日市政廳起火',
+      brief: '全國 55 萬人湧上街頭，利摩日歷史市政廳起火，警方單日發射 2.2 萬枚催淚彈；新世界樂團在煙霧中合奏，政客開始指認替罪羊。',
       ticker: [
         '【10/17】全法 55 萬人上街，利摩日歷史市政廳起火',
         '【警方】單日發射 22,000 枚催淚彈；新世界樂團在煙霧中合奏 20 分鐘',
@@ -284,36 +287,103 @@
     return state.mode === 5 ? [...FACTIONS_6.slice(0, 4), MERGED_STATE_FACTION] : FACTIONS_6;
   }
 
-  // -------------------- DIRECT EDIT TEXT MODE (SCOPED CONTENTEDITABLE + FULL F12 SUPPORT) --------------------
+  // -------------------- DIRECT EDIT TEXT MODE (PERSISTED IN LOCALSTORAGE + F12 SUPPORT) --------------------
 
+  const CUSTOM_TEXT_KEY = 'oct2026_custom_texts_v1';
   const EDITABLE_SELECTOR = [
     '.bfm-logo-main', '.bfm-main-headline', '.bfm-headline-sub', '.bfm-alerte-item',
     '.bc-panel-title', '.bc-role-name', '.bc-role-side',
     '.tl-badge', '.tl-time', '.tl-card strong',
-    '.wr-event-headline', '.event-date', '.round-chip',
+    '.wr-event-headline', '.wr-event-brief', '.event-date', '.round-chip',
     '.hg-title', '.hg-status-line', '.fc-name', '.level-btn',
     '.rs-headline', '.res-outcome-item',
     '.hero-headline', '.np-headline', '.np-deck', '.np-lead-text', '.np-psych-box', '.np-quote-box'
   ].join(', ');
 
+  function loadCustomTexts() {
+    try {
+      return JSON.parse(localStorage.getItem(CUSTOM_TEXT_KEY) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveCustomText(key, value) {
+    try {
+      const store = loadCustomTexts();
+      store[key] = value;
+      localStorage.setItem(CUSTOM_TEXT_KEY, JSON.stringify(store));
+    } catch (e) {}
+  }
+
+  function getEditKey(el, idx) {
+    if (el.id === 'eventTitle') return `round_${state.round}_title`;
+    if (el.id === 'eventBriefLine') return `round_${state.round}_brief`;
+    if (el.id === 'eventDate') return `round_${state.round}_date`;
+    if (el.id) return `id_${el.id}`;
+    const roleBtn = el.closest('[data-qr-role]');
+    if (roleBtn) return `qr_${roleBtn.dataset.qrRole}_${el.className}`;
+    const card = el.closest('[data-card-faction]');
+    if (card) {
+      const lv = el.dataset && el.dataset.lv ? `_lv${el.dataset.lv}` : '';
+      return `fc_${card.dataset.cardFaction}_${el.className}${lv}`;
+    }
+    return `el_${el.tagName}_${idx}`;
+  }
+
+  function applySavedCustomTexts() {
+    const store = loadCustomTexts();
+    const nodes = document.querySelectorAll(EDITABLE_SELECTOR);
+    nodes.forEach((el, idx) => {
+      const key = getEditKey(el, idx);
+      if (store[key] !== undefined) {
+        el.textContent = store[key];
+      }
+    });
+  }
+
+  function saveAllEditableTexts() {
+    const store = loadCustomTexts();
+    const nodes = document.querySelectorAll(EDITABLE_SELECTOR);
+    nodes.forEach((el, idx) => {
+      if (el.dataset.edited === '1') {
+        const key = getEditKey(el, idx);
+        store[key] = el.textContent;
+        delete el.dataset.edited;
+      }
+    });
+    try {
+      localStorage.setItem(CUSTOM_TEXT_KEY, JSON.stringify(store));
+    } catch (e) {}
+  }
+
   function toggleEditMode() {
     state.editMode = !state.editMode;
     document.body.classList.toggle('edit-text-mode', state.editMode);
 
-    document.querySelectorAll(EDITABLE_SELECTOR).forEach((el) => {
-      if (state.editMode) {
+    const nodes = document.querySelectorAll(EDITABLE_SELECTOR);
+    if (state.editMode) {
+      nodes.forEach((el, idx) => {
         el.setAttribute('contenteditable', 'true');
         el.setAttribute('spellcheck', 'false');
-      } else {
+        el.oninput = () => {
+          el.dataset.edited = '1';
+          saveCustomText(getEditKey(el, idx), el.textContent);
+        };
+      });
+    } else {
+      saveAllEditableTexts();
+      nodes.forEach((el) => {
         el.removeAttribute('contenteditable');
-      }
-    });
+        el.oninput = null;
+      });
+    }
 
     ['btnEditText', 'btnEditTextIntro'].forEach((id) => {
       const btn = $(id);
       if (!btn) return;
       btn.classList.toggle('active-toggle', state.editMode);
-      btn.textContent = state.editMode ? '✓ 完成改字' : '✎ 改字';
+      btn.textContent = state.editMode ? '✓ 完成並儲存' : '✎ 改字';
     });
   }
 
@@ -667,13 +737,18 @@
   function renderWarRoom(updateRoundHeader = true) {
     if (updateRoundHeader) {
       const roundObj = ROUNDS[state.round - 1];
+      const store = loadCustomTexts();
       $('roundChip').textContent = `ROUND ${roundObj.num} / 3`;
-      $('eventDate').textContent = roundObj.date;
-      $('eventTitle').textContent = roundObj.title;
+      $('eventDate').textContent = store[`round_${roundObj.num}_date`] || roundObj.date;
+      $('eventTitle').textContent = store[`round_${roundObj.num}_title`] || roundObj.title;
+      if ($('eventBriefLine')) {
+        $('eventBriefLine').textContent = store[`round_${roundObj.num}_brief`] || roundObj.brief;
+      }
     }
 
     renderGauges();
     ensureFactionBoardBuilt();
+    applySavedCustomTexts();
     syncFactionBoardState();
     updateRedLineTracker();
     updateResolveButton();
@@ -1387,6 +1462,7 @@
     renderPrepDossiers();
     renderIntroTimer();
     renderTimer();
+    applySavedCustomTexts();
     initSyncBus();
     showScreen('broadcast');
   }

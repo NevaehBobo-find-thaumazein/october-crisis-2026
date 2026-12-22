@@ -174,7 +174,8 @@
     activeQrRoleId: null,
     qrBaseUrl: '',
     roomCode: '',
-    syncedRoles: new Set()
+    syncedRoles: new Set(),
+    showingResultModal: false
   };
 
   let syncBus = null;
@@ -387,18 +388,56 @@
     }
   }
 
+  function buildContributionMap(snap) {
+    const map = {};
+    if (!snap || !snap.breakdown) return map;
+    snap.breakdown.forEach((b) => {
+      map[b.id] = { lv: b.lv, c: b.c, l: b.l, x: b.x };
+    });
+    return map;
+  }
+
+  function buildCumulativeContributions() {
+    const totals = {};
+    state.history.forEach((snap) => {
+      snap.breakdown.forEach((b) => {
+        if (!totals[b.id]) totals[b.id] = { c: 0, l: 0, x: 0 };
+        totals[b.id].c += b.c;
+        totals[b.id].l += b.l;
+        totals[b.id].x += b.x;
+      });
+    });
+    return totals;
+  }
+
   function broadcastRoomState(resetChoices = false) {
     if (!syncBus) return;
     let phase = 'lobby';
-    if (state.screen === 'warroom') phase = 'round';
+    if (state.showingResultModal) phase = 'result';
+    else if (state.screen === 'warroom') phase = 'round';
     else if (state.screen === 'finale') phase = 'finale';
 
-    syncBus.publish('state', {
+    const lastSnap = state.history.length > 0 ? state.history[state.history.length - 1] : null;
+    const payload = {
       phase,
       round: state.round,
       resetChoices: Boolean(resetChoices),
+      metrics: {
+        concession: state.concession,
+        legitimacy: state.legitimacy,
+        collapse: state.collapse
+      },
+      delta: { ...state.lastDelta },
+      historyCount: state.history.length,
+      lastRound: lastSnap ? lastSnap.round : 0,
+      lastContrib: buildContributionMap(lastSnap),
+      totalContrib: buildCumulativeContributions(),
+      triggers: lastSnap ? lastSnap.triggers.map((t) => t.title) : [],
+      endingHeadline: phase === 'finale' ? evaluateEnding().headline : '',
       ts: Date.now()
-    }, true);
+    };
+
+    syncBus.publish('state', payload, true);
   }
 
   function initSyncBus() {
@@ -968,10 +1007,13 @@
       .join('');
 
     $('btnProceedNext').textContent = snap.round === 3 ? '印製 11 月特別頭版 →' : `進入第 ${snap.round + 1} 回合 →`;
+    state.showingResultModal = true;
     $('modalResolution').hidden = false;
+    broadcastRoomState(false);
   }
 
   function proceedAfterResolution() {
+    state.showingResultModal = false;
     $('modalResolution').hidden = true;
     AudioEngine.playClick();
     if (state.round < 3) {
@@ -989,7 +1031,10 @@
 
   function undoLastRound(fromModal = false) {
     if (state.history.length === 0) return;
-    if (fromModal) $('modalResolution').hidden = true;
+    if (fromModal) {
+      state.showingResultModal = false;
+      $('modalResolution').hidden = true;
+    }
 
     const last = state.history.pop();
     state.round = last.round;
@@ -1228,7 +1273,13 @@
     $('btnResetGame').addEventListener('click', () => resetGame(true));
 
     document.querySelectorAll('[data-close]').forEach((b) =>
-      b.addEventListener('click', () => { $(b.dataset.close).hidden = true; })
+      b.addEventListener('click', () => {
+        if (b.dataset.close === 'modalResolution') {
+          state.showingResultModal = false;
+          broadcastRoomState(false);
+        }
+        $(b.dataset.close).hidden = true;
+      })
     );
     document.querySelectorAll('.modal-backdrop').forEach((bd) =>
       bd.addEventListener('click', (e) => { if (e.target === bd && bd.id !== 'modalResolution') bd.hidden = true; })

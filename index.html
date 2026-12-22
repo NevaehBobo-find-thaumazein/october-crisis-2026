@@ -463,11 +463,42 @@
           <button class="mini-btn" id="btnClearChoices">清除</button>
           <button class="mini-btn" id="btnUndoRound" disabled>↺ 撤銷上回合</button>
           <button class="btn-resolve" id="btnResolveRound" disabled>
-            <span id="resolveBtnText">請先完成出牌</span>
+            <span id="resolveBtnText">請先選擇至少 1 位</span>
             <span>⚡</span>
           </button>
         </div>
       </section>
+    </main>
+
+    <!-- ==================== SCREEN 2.5: DEDICATED FULL-SCREEN ROUND SETTLEMENT PAGE ==================== -->
+    <main id="screenResult" class="screen screen-result" aria-label="本回合決策結算頁面">
+      <div class="result-stage-card">
+        <div class="rs-top-bar">
+          <span class="rs-live-pill" id="resRoundTag">ROUND 1 決策結果</span>
+          <span class="rs-date" id="resRoundDate">8 月底 — 9 月底</span>
+          <span class="rs-sync-note">📱 各陣營手機已同步切換至個人結算頁</span>
+        </div>
+
+        <h2 class="rs-headline" id="resHeadline">封校浪潮與 9/29 全國大罷工</h2>
+
+        <!-- Special Triggers Banner Zone -->
+        <div id="resTriggers" class="rs-triggers"></div>
+
+        <!-- Clean Consequence Headlines ONLY (No metric numbers / no breakdown table) -->
+        <div id="resOutcomeNarrative" class="rs-narrative-list"></div>
+
+        <!-- Red-Line Crossing Callout (shown when someone crossed Lv.3+) -->
+        <div id="resRedlineBanner" class="rs-redline-banner" hidden></div>
+
+        <!-- Bottom Action Bar -->
+        <div class="rs-footer">
+          <button class="icon-btn" id="btnUndoFromResult">↺ 撤銷並修改本回合出牌</button>
+          <button class="btn-primary-xl rs-next-btn" id="btnProceedNext">
+            <span id="btnProceedNextText">進入第 2 回合（檢視最新三大指數）</span>
+            <span>▶</span>
+          </button>
+        </div>
+      </div>
     </main>
 
     <!-- ==================== SCREEN 3: SPECIAL BROADCAST FRONT PAGE FINALE ==================== -->
@@ -580,29 +611,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: ROUND RESOLUTION REPORT -->
-  <div id="modalResolution" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
-    <div class="modal-card resolution-modal">
-      <div class="modal-header">
-        <div>
-          <span class="dossier-side-tag" id="resRoundTag">ROUND 1 結算</span>
-          <h3 id="resHeadline">本回合結算</h3>
-        </div>
-        <button class="modal-close" data-close="modalResolution" aria-label="關閉">✕</button>
-      </div>
-      <div class="res-body">
-        <div id="resTriggers" class="res-triggers"></div>
-        <div id="resOutcomeNarrative" class="res-outcome-narrative"></div>
-        <div class="res-deltas" id="resDeltas"></div>
-      </div>
-      <div class="modal-footer">
-        <button class="icon-btn" id="btnUndoFromModal">↺ 撤銷修改</button>
-        <button class="btn-primary-md" id="btnProceedNext">進入下一回合 →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: ALL SUPEREGO REVEAL -->
+  <!-- ==================== MODAL 3: ALL SUPEREGO REVEAL ==================== -->
   <div id="modalSuperego" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
     <div class="modal-card superego-modal">
       <div class="modal-header">

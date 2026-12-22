@@ -174,8 +174,7 @@
     activeQrRoleId: null,
     qrBaseUrl: '',
     roomCode: '',
-    syncedRoles: new Set(),
-    showingResultModal: false
+    syncedRoles: new Set()
   };
 
   let syncBus = null;
@@ -293,6 +292,7 @@
     '.tl-badge', '.tl-time', '.tl-card strong',
     '.wr-event-headline', '.event-date', '.round-chip',
     '.hg-title', '.hg-status-line', '.fc-name', '.level-btn',
+    '.rs-headline', '.res-outcome-item',
     '.hero-headline', '.np-headline', '.np-deck', '.np-lead-text', '.np-psych-box', '.np-quote-box'
   ].join(', ');
 
@@ -377,10 +377,10 @@
 
   function initRoomCode() {
     try {
-      let code = sessionStorage.getItem('oct2026_room');
+      let code = localStorage.getItem('oct2026_room');
       if (!code) {
         code = 'r' + Math.random().toString(36).slice(2, 8);
-        sessionStorage.setItem('oct2026_room', code);
+        localStorage.setItem('oct2026_room', code);
       }
       state.roomCode = code;
     } catch (e) {
@@ -414,11 +414,12 @@
   function broadcastRoomState(resetChoices = false) {
     if (!syncBus) return;
     let phase = 'lobby';
-    if (state.showingResultModal) phase = 'result';
+    if (state.screen === 'result') phase = 'result';
     else if (state.screen === 'warroom') phase = 'round';
     else if (state.screen === 'finale') phase = 'finale';
 
     const lastSnap = state.history.length > 0 ? state.history[state.history.length - 1] : null;
+    const ending = phase === 'finale' ? evaluateEnding() : null;
     const payload = {
       phase,
       round: state.round,
@@ -434,7 +435,9 @@
       lastContrib: buildContributionMap(lastSnap),
       totalContrib: buildCumulativeContributions(),
       triggers: lastSnap ? lastSnap.triggers.map((t) => t.title) : [],
-      endingHeadline: phase === 'finale' ? evaluateEnding().headline : '',
+      endingTag: ending ? ending.tag : '',
+      endingHeadline: ending ? ending.headline : '',
+      endingDeck: ending ? ending.deck : '',
       ts: Date.now()
     };
 
@@ -561,7 +564,7 @@
       const step = pill.dataset.step;
       pill.classList.remove('active', 'done');
       if (state.screen === 'prep' && step === 'prep') pill.classList.add('active');
-      else if (state.screen === 'warroom') {
+      else if (state.screen === 'warroom' || state.screen === 'result') {
         if (step === 'prep') pill.classList.add('done');
         else if (Number(step) === state.round) pill.classList.add('active');
         else if (Number(step) < state.round) pill.classList.add('done');
@@ -575,7 +578,7 @@
   function updateTicker() {
     let items = [];
     if (state.screen === 'prep') items = PREP_TICKER;
-    else if (state.screen === 'warroom') items = [...state.liveAlerts, ...ROUNDS[state.round - 1].ticker];
+    else if (state.screen === 'warroom' || state.screen === 'result') items = [...state.liveAlerts, ...ROUNDS[state.round - 1].ticker];
     else if (state.screen === 'finale') items = [`【頭版】${evaluateEnding().headline}`, ...state.liveAlerts];
 
     const track = $('tickerTrack');
@@ -596,6 +599,7 @@
       document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
       if (name === 'prep') $('screenPrep').classList.add('active');
       if (name === 'warroom') $('screenWarroom').classList.add('active');
+      if (name === 'result') $('screenResult').classList.add('active');
       if (name === 'finale') $('screenFinale').classList.add('active');
     } else {
       stopTimer();
@@ -837,10 +841,13 @@
     const btn = $('btnResolveRound');
     if (count === total) {
       btn.disabled = false;
-      $('resolveBtnText').textContent = state.round === 3 ? '結算並印製頭版' : `結算第 ${state.round} 回合`;
+      $('resolveBtnText').textContent = state.round === 3 ? '結算最終回合' : `結算第 ${state.round} 回合`;
+    } else if (count >= 1) {
+      btn.disabled = false;
+      $('resolveBtnText').textContent = `結算第 ${state.round} 回合（未選以 Lv.1 計）`;
     } else {
       btn.disabled = true;
-      $('resolveBtnText').textContent = `尚缺 ${total - count} 位`;
+      $('resolveBtnText').textContent = '請先選擇至少 1 位';
     }
   }
 
@@ -907,7 +914,8 @@
     const crossers = [];
 
     factions.forEach((f) => {
-      const lv = state.choices[f.id];
+      const lv = state.choices[f.id] || 1;
+      state.choices[f.id] = lv;
       const eff = EFFECTS[f.side][lv];
       const w = f.weight;
       const c = eff.concession * w, l = eff.legitimacy * w, x = eff.collapse * w;
@@ -999,7 +1007,7 @@
       AudioEngine.playBroadcastSting();
     }
 
-    openResolutionModal(snapshot);
+    openResolutionScreen(snapshot, crossers);
   }
 
   function buildOutcomeNarrative(snap) {
@@ -1060,9 +1068,11 @@
     return lines;
   }
 
-  function openResolutionModal(snap) {
+  function openResolutionScreen(snap, crossersThisRound = []) {
+    const rObj = ROUNDS[snap.round - 1];
     $('resRoundTag').textContent = `ROUND ${snap.round} 決策結果`;
-    $('resHeadline').textContent = ROUNDS[snap.round - 1].title;
+    $('resRoundDate').textContent = rObj.date;
+    $('resHeadline').textContent = rObj.title;
 
     $('resTriggers').innerHTML = snap.triggers
       .map((t) => `<div class="trigger-alert ${t.type}"><strong>${t.title}</strong><p>${t.desc}</p></div>`)
@@ -1073,36 +1083,30 @@
       .map((n) => `<div class="res-outcome-item ${n.cls}">${n.text}</div>`)
       .join('');
 
-    $('resDeltas').innerHTML = `
-      <div class="res-delta-box">
-        <span>政府讓步度</span><strong>${snap.after.concession}%</strong>
-        <small style="color:${snap.actualDelta.concession >= 0 ? 'var(--emerald)' : 'var(--bfm-red)'}">本回合 ${formatSigned(snap.actualDelta.concession)}</small>
-      </div>
-      <div class="res-delta-box">
-        <span>社會正當性</span><strong>${snap.after.legitimacy}%</strong>
-        <small style="color:${snap.actualDelta.legitimacy >= 0 ? 'var(--emerald)' : 'var(--bfm-red)'}">本回合 ${formatSigned(snap.actualDelta.legitimacy)}</small>
-      </div>
-      <div class="res-delta-box">
-        <span>秩序崩潰值</span><strong>${snap.after.collapse}%</strong>
-        <small style="color:${snap.actualDelta.collapse > 0 ? 'var(--bfm-red)' : 'var(--emerald)'}">本回合 ${formatSigned(snap.actualDelta.collapse)}</small>
-      </div>
-    `;
+    const redlineEl = $('resRedlineBanner');
+    if (crossersThisRound.length > 0) {
+      redlineEl.hidden = false;
+      redlineEl.innerHTML = `⚑ 本回合跨過暴力紅線（Level 3+）：<strong>${crossersThisRound.join('、')}</strong>`;
+    } else {
+      redlineEl.hidden = true;
+    }
 
-    $('btnProceedNext').textContent = snap.round === 3 ? '印製 11 月特別頭版 →' : `進入第 ${snap.round + 1} 回合 →`;
-    state.showingResultModal = true;
-    $('modalResolution').hidden = false;
-    broadcastRoomState(false);
+    $('btnProceedNextText').textContent =
+      snap.round === 3
+        ? '印製《2026 年 11 月特別頭版》'
+        : `進入第 ${snap.round + 1} 回合（檢視最新三大指數）`;
+
+    showScreen('result');
   }
 
   function proceedAfterResolution() {
-    state.showingResultModal = false;
-    $('modalResolution').hidden = true;
     AudioEngine.playClick();
     if (state.round < 3) {
       state.round += 1;
       state.choices = {};
       state.syncedRoles.clear();
       resetTimer();
+      showScreen('warroom');
       renderWarRoom(true);
     } else {
       renderFinale();
@@ -1111,12 +1115,8 @@
     }
   }
 
-  function undoLastRound(fromModal = false) {
+  function undoLastRound() {
     if (state.history.length === 0) return;
-    if (fromModal) {
-      state.showingResultModal = false;
-      $('modalResolution').hidden = true;
-    }
 
     const last = state.history.pop();
     state.round = last.round;
@@ -1134,7 +1134,7 @@
       : { concession: 0, legitimacy: 0, collapse: 0 };
 
     AudioEngine.playClick();
-    if (state.screen !== 'warroom') showScreen('warroom');
+    showScreen('warroom');
     renderWarRoom(true);
   }
 
@@ -1341,9 +1341,9 @@
       updateResolveButton();
       broadcastRoomState(true);
     });
-    $('btnUndoRound').addEventListener('click', () => undoLastRound(false));
+    $('btnUndoRound').addEventListener('click', () => undoLastRound());
     $('btnResolveRound').addEventListener('click', resolveCurrentRound);
-    $('btnUndoFromModal').addEventListener('click', () => undoLastRound(true));
+    $('btnUndoFromResult').addEventListener('click', () => undoLastRound());
     $('btnProceedNext').addEventListener('click', proceedAfterResolution);
 
     $('btnRevealSuperego').addEventListener('click', openSuperegoReveal);
@@ -1356,15 +1356,11 @@
 
     document.querySelectorAll('[data-close]').forEach((b) =>
       b.addEventListener('click', () => {
-        if (b.dataset.close === 'modalResolution') {
-          state.showingResultModal = false;
-          broadcastRoomState(false);
-        }
         $(b.dataset.close).hidden = true;
       })
     );
     document.querySelectorAll('.modal-backdrop').forEach((bd) =>
-      bd.addEventListener('click', (e) => { if (e.target === bd && bd.id !== 'modalResolution') bd.hidden = true; })
+      bd.addEventListener('click', (e) => { if (e.target === bd) bd.hidden = true; })
     );
 
     document.addEventListener('keydown', (e) => {
@@ -1372,7 +1368,7 @@
       if (e.key === 'Escape') {
         ['modalDossier', 'modalRules', 'modalSuperego', 'modalQrZoom', 'modalQrConfig'].forEach((id) => { $(id).hidden = true; });
       } else if (e.code === 'Space') {
-        const modalOpen = !['modalDossier', 'modalResolution', 'modalRules', 'modalSuperego', 'modalQrZoom', 'modalQrConfig'].every((id) => $(id).hidden);
+        const modalOpen = !['modalDossier', 'modalRules', 'modalSuperego', 'modalQrZoom', 'modalQrConfig'].every((id) => $(id).hidden);
         if (!modalOpen) {
           if (state.screen === 'broadcast') { e.preventDefault(); toggleIntroTimer(); }
           else if (state.screen === 'warroom') { e.preventDefault(); toggleTimer(); }

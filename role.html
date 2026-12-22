@@ -217,6 +217,14 @@
       line-height: 1.25;
     }
 
+    .result-deck {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.48;
+    }
+
     /* 3 Mini Arc Gauge Cards Side-by-Side */
     .mini-gauges-grid {
       display: grid;
@@ -849,7 +857,11 @@
 
       const params = new URLSearchParams(window.location.search);
       const roleKey = params.get('role');
-      const roomCode = params.get('room') || 'default_room';
+      let roomCode = params.get('room');
+      if (!roomCode) {
+        try { roomCode = localStorage.getItem('oct2026_room'); } catch (e) {}
+      }
+      if (!roomCode) roomCode = 'default_room';
       const role = ROLES[roleKey];
       const root = document.getElementById('appRoot');
 
@@ -868,7 +880,9 @@
         lastContrib: {},
         totalContrib: {},
         triggers: [],
-        endingHeadline: ''
+        endingTag: '',
+        endingHeadline: '',
+        endingDeck: ''
       };
       let bus = null;
 
@@ -916,6 +930,7 @@
               <span class="result-sub" id="resSub">最新指數</span>
             </div>
             <h2 class="result-headline" id="resHeadline">本回合局勢變化</h2>
+            <p class="result-deck" id="resDeck" style="display:none;"></p>
           </div>
 
           <div class="mini-gauges-grid">
@@ -1257,13 +1272,20 @@
         document.getElementById('myAdviceBox').innerHTML =
           `<strong>${advice.head}</strong><span>${advice.body}</span>`;
 
+        const deckEl = document.getElementById('resDeck');
         if (isFinale) {
-          pill.textContent = '2026 年 11 月特別頭版';
-          document.getElementById('resSub').textContent = '最終結果';
+          pill.textContent = lastSyncState.endingTag || '2026 年 11 月最終結果';
+          document.getElementById('resSub').textContent = '最終結局';
           document.getElementById('resHeadline').textContent =
             lastSyncState.endingHeadline || '請觀看大螢幕《巴黎紀事報》頭版';
+          if (lastSyncState.endingDeck) {
+            deckEl.style.display = 'block';
+            deckEl.textContent = lastSyncState.endingDeck;
+          } else {
+            deckEl.style.display = 'none';
+          }
           document.getElementById('myImpactTitle').textContent = '★ 你三回合累計造成的影響';
-          document.getElementById('myImpactLv').textContent = '全場累計';
+          document.getElementById('myImpactLv').textContent = '全場總結';
 
           const safeTot = tot || { c: 0, l: 0, x: 0 };
           styleImpactVal('myC', safeTot.c, false);
@@ -1276,6 +1298,7 @@
             `三回合出牌：R1 ${picks[1] ? 'Level ' + picks[1] : '-'} · R2 ${picks[2] ? 'Level ' + picks[2] : '-'} · R3 ${picks[3] ? 'Level ' + picks[3] : '-'}`;
           document.getElementById('resultTriggers').innerHTML = '';
         } else {
+          deckEl.style.display = 'none';
           const rNum = lastSyncState.lastRound || currentRound;
           const rObj = ROUNDS[rNum - 1] || ROUNDS[0];
           pill.textContent = `ROUND ${rNum} 結算結果`;
@@ -1399,7 +1422,9 @@
               if (data.lastContrib) lastSyncState.lastContrib = data.lastContrib;
               if (data.totalContrib) lastSyncState.totalContrib = data.totalContrib;
               if (Array.isArray(data.triggers)) lastSyncState.triggers = data.triggers;
+              if (data.endingTag !== undefined) lastSyncState.endingTag = data.endingTag;
               if (data.endingHeadline !== undefined) lastSyncState.endingHeadline = data.endingHeadline;
+              if (data.endingDeck !== undefined) lastSyncState.endingDeck = data.endingDeck;
 
               if (data.resetChoices) {
                 delete picks[currentRound];

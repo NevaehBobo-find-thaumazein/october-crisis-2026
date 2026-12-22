@@ -401,6 +401,77 @@
       padding-top: 7px;
     }
 
+    /* Personal Outcome Feedback & Superego Completion Progress Bar */
+    .superego-progress-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 3px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sp-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sp-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #dce9f8;
+    }
+
+    .sp-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffd166;
+    }
+
+    .sp-pct.high { color: #34d399; }
+    .sp-pct.mid { color: #fbbf24; }
+    .sp-pct.low { color: #ff6b63; }
+
+    .sp-track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .sp-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    .sp-fill.high { background: linear-gradient(90deg, #10b981, #34d399); }
+    .sp-fill.mid { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .sp-fill.low { background: linear-gradient(90deg, #dc2626, #ff6b63); }
+
+    .my-advice-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid #ffd166;
+      border-radius: 2px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #eef5ff;
+    }
+
+    .my-advice-box strong {
+      display: block;
+      color: #ffd166;
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+
     /* Compact Live Scoreboard Strip inside Round 2 / Round 3 */
     .round-metrics-strip {
       display: none;
@@ -790,7 +861,7 @@
       let editMode = false;
       const picks = {};
       let lastSyncState = {
-        metrics: { concession: 0, legitimacy: 85, collapse: 10 },
+        metrics: { concession: 0, legitimacy: 75, collapse: 10 },
         delta: { concession: 0, legitimacy: 0, collapse: 0 },
         historyCount: 0,
         lastRound: 0,
@@ -802,7 +873,7 @@
       let bus = null;
 
       // Scoped direct text edit mode
-      const EDIT_SEL = '.news-brand, .kicker-red, .side-tag, .stance-role-headline, .stance-label, .stance-main-text, .stance-pressure-line, .round-headline, .result-headline, .opt-lv, .opt-tag, .opt-title';
+      const EDIT_SEL = '.news-brand, .kicker-red, .side-tag, .stance-role-headline, .stance-label, .stance-main-text, .stance-pressure-line, .round-headline, .result-headline, .my-advice-box, .opt-lv, .opt-tag, .opt-title';
       const btnEdit = document.getElementById('btnEditText');
       btnEdit.addEventListener('click', () => {
         editMode = !editMode;
@@ -867,7 +938,7 @@
                   <path class="mg-bg" d="M 11 56 A 44 44 0 0 1 99 56" />
                   <path class="mg-fill green" id="mgArcL" d="M 11 56 A 44 44 0 0 1 99 56" />
                 </svg>
-                <div class="mg-num"><span id="mgValL">85</span><small>%</small></div>
+                <div class="mg-num"><span id="mgValL">75</span><small>%</small></div>
               </div>
               <span class="mg-delta" id="mgDelL">0%</span>
             </div>
@@ -905,6 +976,21 @@
                 <strong id="myX">0%</strong>
               </div>
             </div>
+
+            <!-- Superego Completion Progress Bar -->
+            <div class="superego-progress-wrap">
+              <div class="sp-head">
+                <span class="sp-label">★ 距離完成心中超我進度</span>
+                <span class="sp-pct" id="superegoPct">0%</span>
+              </div>
+              <div class="sp-track">
+                <div class="sp-fill" id="superegoBarFill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Choice Consequence & Advice to Get Closer to Superego -->
+            <div class="my-advice-box" id="myAdviceBox"></div>
+
             <div class="finale-trail-line" id="finaleTrail" style="display:none;"></div>
           </div>
 
@@ -1002,8 +1088,135 @@
         }
       }
 
+      function computeSuperegoProgress(m, mine, tot) {
+        const c = m.concession;
+        const l = m.legitimacy;
+        const x = m.collapse;
+        const ownLv = mine ? mine.lv : 0;
+        const maxLv = Math.max(tot ? (tot.maxLv || 0) : 0, ownLv);
+
+        let pct = 0;
+        switch (role.id) {
+          case 'students':
+            pct = c * 1.4 + (l >= 45 ? 12 : 0) - (c < 10 ? 6 : 0);
+            break;
+          case 'cfdt':
+            pct = c * 0.95 + Math.max(0, l - 25) * 0.65 - (maxLv >= 3 ? 35 : 0);
+            break;
+          case 'cgt':
+            pct = c * 1.25 + (ownLv === 2 ? 18 : ownLv >= 3 ? 8 : 0);
+            break;
+          case 'radicals':
+            pct = c * 0.8 + x * 0.58 - (l < 25 && c < 30 ? 25 : 0);
+            break;
+          case 'government':
+            pct = (100 - c) * 0.65 + (100 - x) * 0.35;
+            break;
+          case 'police':
+            pct = (100 - x) * 0.85 + (ownLv >= 2 && x < 60 ? 15 : 0);
+            break;
+          default:
+            pct = c;
+        }
+        return clamp(pct);
+      }
+
+      function buildPersonalAdvice(lv, m, pct, isFinale) {
+        if (isFinale) {
+          if (pct >= 70) {
+            return {
+              head: `終局評估：接近實現心中超我（${pct}%）`,
+              body: '你在三回合的策略拿捏相當精準，大致推動局勢朝你陣營的核心執念前進。'
+            };
+          }
+          if (pct >= 40) {
+            return {
+              head: `終局評估：部分推進但仍有遺憾（${pct}%）`,
+              body: '局勢在各方拉扯下陷入妥協或僵持，你的訴求只達成了一半。'
+            };
+          }
+          return {
+            head: `終局評估：距離心中超我仍遙遠（${pct}%）`,
+            body: '在過度克制或衝突失控的螺旋中，你原本想守護的目標最終被淹沒。'
+          };
+        }
+
+        if (role.side === 'protest') {
+          if (lv === 1) {
+            if (role.id === 'cfdt') {
+              return {
+                head: '結果：維持了和平切割，但談判推力偏弱',
+                body: '形象良好且未違反切割原則，但對政府幾乎沒有痛點。若想更靠近薪資解凍目標，下回合可考慮發動有序跨業罷工（Level 2）施壓。'
+              };
+            }
+            return {
+              head: '結果：手段太和平，政府幾乎毫無痛點',
+              body: '你守住了社會形象，但讓步進度幾近停滯。想更靠近心中目標，需要升級到能造成實質經濟痛點的非物理阻斷（Level 2）。'
+            };
+          }
+          if (lv === 2) {
+            return {
+              head: '結果：高效率施壓，朝目標大幅前進',
+              body: '非物理阻斷（封校／大罷工）既能製造政府痛點、又只輕微影響觀感，是推動政府讓步 CP 值最高的路線。'
+            };
+          }
+          if (lv === 3) {
+            return {
+              head: '結果：搶佔媒體版面，但正當性暴跌',
+              body: role.id === 'cfdt'
+                ? '涉入破壞已違背你「切割暴力」的核心立場！下回合務必回歸和平或有序罷工（Level 1–2）挽回大眾信任。'
+                : '破壞公物雖製造震撼，但讓步有限且極易被貼上「暴民」標籤。想真正逼出妥協，需回到經濟阻斷（Level 2）並守住社會同情。'
+            };
+          }
+          if (lv === 4) {
+            return {
+              head: '結果：跨過暴力紅線，反而離目標更遠',
+              body: '針對人的暴力讓社會同情暴跌，政府為維護威信反而拒絕讓步（讓步倒退）並獲得全面鎮壓藉口。務必收斂手段、避免陷入流血螺旋。'
+            };
+          }
+        } else {
+          // State side: government & police
+          if (role.id === 'government') {
+            if (lv === 1) {
+              return {
+                head: '結果：暫時守住緊縮預算，但激怒基層',
+                body: '冷處理沒有任何讓步，但會引發群眾無力感與憤怒。若下回合崩潰值飆升，可考慮局部微調安撫（Level 2）避免全面失控。'
+              };
+            }
+            if (lv === 2) {
+              return {
+                head: '結果：微調安撫爭取喘息空間',
+                body: '雖略微退讓，但能減緩街頭崩潰速度。若想死守預算底線，需拿捏戒備強度避免引爆跨階層匯流。'
+              };
+            }
+            return {
+              head: '結果：強硬壓制守住預算，但街頭急速失控',
+              body: '高強度驅離與立法雖阻止了讓步，卻讓秩序崩潰值飆升並激起大眾同情抗議者。若崩潰過高，反而可能陷入無盡動盪。'
+            };
+          } else {
+            if (lv <= 2) {
+              return {
+                head: '結果：克制執法避免局勢失控',
+                body: m.collapse >= 50
+                  ? '現場秩序已開始動搖，上級要求迅速恢復秩序的壓力正在升高，但過度武力可能讓崩潰值進一步惡化。'
+                  : '在維持秩序與避免輿論反彈之間取得了平衡，街頭尚未失控。'
+              };
+            }
+            return {
+              head: '結果：高壓武力驅離，街頭崩潰值暴增',
+              body: '催淚彈與強力鎮壓雖展現國家威信，卻引爆激烈衝突與社會反彈，使「恢復秩序」的目標反而更加困難。'
+            };
+          }
+        }
+
+        return {
+          head: '本回合已完成結算',
+          body: '觀察上方三大指數變化，調整你下一回合的策略以更靠近心中目標。'
+        };
+      }
+
       function renderResultMetrics() {
-        const m = lastSyncState.metrics || { concession: 0, legitimacy: 85, collapse: 10 };
+        const m = lastSyncState.metrics || { concession: 0, legitimacy: 75, collapse: 10 };
         const d = lastSyncState.delta || { concession: 0, legitimacy: 0, collapse: 0 };
 
         // Update 3 mini arc gauges
@@ -1028,6 +1241,22 @@
         const pill = document.getElementById('resPill');
         pill.className = `result-pill ${isFinale ? 'finale' : ''}`;
 
+        const mine = getMyContrib(lastSyncState.lastContrib);
+        const tot = getMyContrib(lastSyncState.totalContrib);
+        const pct = computeSuperegoProgress(m, mine, tot);
+        const tier = pct >= 70 ? 'high' : pct >= 35 ? 'mid' : 'low';
+
+        const pctEl = document.getElementById('superegoPct');
+        const fillEl = document.getElementById('superegoBarFill');
+        pctEl.textContent = `${pct}%`;
+        pctEl.className = `sp-pct ${tier}`;
+        fillEl.style.width = `${pct}%`;
+        fillEl.className = `sp-fill ${tier}`;
+
+        const advice = buildPersonalAdvice(mine ? mine.lv : 0, m, pct, isFinale);
+        document.getElementById('myAdviceBox').innerHTML =
+          `<strong>${advice.head}</strong><span>${advice.body}</span>`;
+
         if (isFinale) {
           pill.textContent = '2026 年 11 月特別頭版';
           document.getElementById('resSub').textContent = '最終結果';
@@ -1036,10 +1265,10 @@
           document.getElementById('myImpactTitle').textContent = '★ 你三回合累計造成的影響';
           document.getElementById('myImpactLv').textContent = '全場累計';
 
-          const tot = getMyContrib(lastSyncState.totalContrib) || { c: 0, l: 0, x: 0 };
-          styleImpactVal('myC', tot.c, false);
-          styleImpactVal('myL', tot.l, false);
-          styleImpactVal('myX', tot.x, true);
+          const safeTot = tot || { c: 0, l: 0, x: 0 };
+          styleImpactVal('myC', safeTot.c, false);
+          styleImpactVal('myL', safeTot.l, false);
+          styleImpactVal('myX', safeTot.x, true);
 
           const trailEl = document.getElementById('finaleTrail');
           trailEl.style.display = 'block';
@@ -1054,7 +1283,6 @@
           document.getElementById('resHeadline').textContent = rObj.title;
           document.getElementById('myImpactTitle').textContent = `★ 你在 Round ${rNum} 造成的影響`;
 
-          const mine = getMyContrib(lastSyncState.lastContrib);
           document.getElementById('myImpactLv').textContent = mine ? `你出了 Level ${mine.lv}` : '本回合';
           styleImpactVal('myC', mine ? mine.c : 0, false);
           styleImpactVal('myL', mine ? mine.l : 0, false);
@@ -1075,14 +1303,13 @@
           document.getElementById('rmsL').textContent = `${m.legitimacy}%`;
           document.getElementById('rmsX').textContent = `${m.collapse}%`;
 
-          const prevMine = getMyContrib(lastSyncState.lastContrib);
           const myRow = document.getElementById('rmsMyRow');
-          if (prevMine) {
+          if (mine) {
             myRow.style.display = 'flex';
             document.getElementById('rmsMyLabel').textContent =
-              `R${lastSyncState.lastRound} 你出了 Level ${prevMine.lv}：`;
+              `R${lastSyncState.lastRound} 超我進度 ${pct}%：`;
             document.getElementById('rmsMyVals').textContent =
-              `讓步 ${fmt(prevMine.c)} · 正當 ${fmt(prevMine.l)} · 崩潰 ${fmt(prevMine.x)}`;
+              `讓 ${fmt(mine.c)} · 正 ${fmt(mine.l)} · 崩 ${fmt(mine.x)}`;
           } else {
             myRow.style.display = 'none';
           }

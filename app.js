@@ -57,9 +57,9 @@
   const EFFECTS = {
     protest: {
       1: { concession: 2, legitimacy: 5, collapse: 0 },
-      2: { concession: 10, legitimacy: -5, collapse: 10 },
-      3: { concession: 15, legitimacy: -20, collapse: 25 },
-      4: { concession: 5, legitimacy: -35, collapse: 35 }
+      2: { concession: 12, legitimacy: -5, collapse: 15 },
+      3: { concession: 5, legitimacy: -20, collapse: 25 },
+      4: { concession: -10, legitimacy: -35, collapse: 35 }
     },
     state: {
       1: { concession: 0, legitimacy: -5, collapse: 0 },
@@ -157,7 +157,7 @@
     screen: 'broadcast',
     round: 1,
     concession: 0,
-    legitimacy: 85,
+    legitimacy: 75,
     collapse: 10,
     lastDelta: { concession: 0, legitimacy: 0, collapse: 0 },
     choices: {},
@@ -292,7 +292,7 @@
     '.bc-panel-title', '.bc-role-name', '.bc-role-side',
     '.tl-badge', '.tl-time', '.tl-card strong',
     '.wr-event-headline', '.event-date', '.round-chip',
-    '.hg-title', '.fc-name', '.level-btn',
+    '.hg-title', '.hg-status-line', '.fc-name', '.level-btn',
     '.hero-headline', '.np-headline', '.np-deck', '.np-lead-text', '.np-psych-box', '.np-quote-box'
   ].join(', ');
 
@@ -401,10 +401,11 @@
     const totals = {};
     state.history.forEach((snap) => {
       snap.breakdown.forEach((b) => {
-        if (!totals[b.id]) totals[b.id] = { c: 0, l: 0, x: 0 };
+        if (!totals[b.id]) totals[b.id] = { c: 0, l: 0, x: 0, maxLv: 0 };
         totals[b.id].c += b.c;
         totals[b.id].l += b.l;
         totals[b.id].x += b.x;
+        totals[b.id].maxLv = Math.max(totals[b.id].maxLv, b.lv);
       });
     });
     return totals;
@@ -725,8 +726,35 @@
     };
 
     renderTrend('trendConcession', 'concession', 0);
-    renderTrend('trendLegitimacy', 'legitimacy', 85);
+    renderTrend('trendLegitimacy', 'legitimacy', 75);
     renderTrend('trendCollapse', 'collapse', 10);
+
+    updateGaugeStatusTexts();
+  }
+
+  function updateGaugeStatusTexts() {
+    const c = state.concession;
+    const l = state.legitimacy;
+    const x = state.collapse;
+
+    let cText = '愛麗舍宮態度強硬，對和平訴求近乎已讀不回';
+    if (c >= 60) cText = '政府被迫退讓，正研議撤回緊縮並回應訴求';
+    else if (c >= 40) cText = '政府承受龐大談判壓力，內部出現鬆動跡象';
+    else if (c >= 15) cText = '總理府釋出微調風聲，仍死守緊縮預算底線';
+
+    let lText = '社會耐性耗盡，抗議方極易被貼上暴民與替罪羊標籤';
+    if (l >= 70) lText = '社會目前對學生與老師較為包容，輿論普遍同情';
+    else if (l >= 50) lText = '輿論仍偏同情，但已開始擔憂街頭秩序失控';
+    else if (l >= 35) lText = '民意明顯分歧，媒體焦點逐漸轉向街頭衝突';
+
+    let xText = '街頭整體平靜，衝突尚控制在體制內範圍';
+    if (x >= 75) xText = '全國陷入高度動盪，催淚瓦斯與宵禁風險全面引爆';
+    else if (x >= 60) xText = '街頭高壓失控，軍警執法逼近過剩服從臨界點';
+    else if (x >= 25) xText = '封校與罷工擴大，部分城市出現局部衝突與戒備';
+
+    if ($('statusConcession')) $('statusConcession').textContent = cText;
+    if ($('statusLegitimacy')) $('statusLegitimacy').textContent = lText;
+    if ($('statusCollapse')) $('statusCollapse').textContent = xText;
   }
 
   // Build faction cards DOM ONCE per mode so F12 text edits are never overwritten!
@@ -974,37 +1002,91 @@
     openResolutionModal(snapshot);
   }
 
+  function buildOutcomeNarrative(snap) {
+    const protestRows = snap.breakdown.filter((b) => ['students', 'cfdt', 'cgt', 'radicals'].includes(b.id));
+    const stateRows = snap.breakdown.filter((b) => ['government', 'police', 'state_merged'].includes(b.id));
+    const maxProtestLv = Math.max(...protestRows.map((b) => b.lv), 1);
+    const hasLv2 = protestRows.some((b) => b.lv === 2);
+    const maxStateLv = Math.max(...stateRows.map((b) => b.lv), 1);
+
+    const lines = [];
+
+    if (maxProtestLv === 1) {
+      lines.push({
+        cls: 'warn',
+        text: '抗議陣營全面維持體制內和平呼籲：形象獲得大眾肯定，但對政府幾乎沒有痛點，讓步進度停滯。'
+      });
+    } else if (maxProtestLv === 2) {
+      lines.push({
+        cls: '',
+        text: '抗議方透過封校與跨業罷工製造明顯經濟痛點，在保住多數民意同情的同時，有效迫使政府正視訴求。'
+      });
+    } else if (maxProtestLv === 3) {
+      lines.push({
+        cls: 'warn',
+        text: hasLv2
+          ? '大規模罷工與街頭破壞同時爆發：雖瞬間搶佔全國媒體版面，但部分焚燒與毀物畫面讓社會正當性大幅流失。'
+          : '街頭焚燒路障與破壞象徵物瞬間佔據新聞頭版，卻也讓抗議方容易被貼上「暴民」標籤，正當性急跌。'
+      });
+    } else if (maxProtestLv === 4) {
+      lines.push({
+        cls: 'danger',
+        text: '街頭衝突跨過針對人的暴力紅線：社會大眾普遍震驚反感，政府為維護國家威信反而拒絕讓步，並獲得全面鎮壓藉口。'
+      });
+    }
+
+    if (maxStateLv === 1) {
+      lines.push({
+        cls: '',
+        text: '國家當局選擇口頭研議與冷處理，未做實質讓步，讓街頭與校園的不滿情緒持續累積。'
+      });
+    } else if (maxStateLv === 2) {
+      lines.push({
+        cls: '',
+        text: '政府釋出有限度微調安撫並加強局部戒備，試圖在不鬆動預算底線的前提下替局勢降溫。'
+      });
+    } else if (maxStateLv === 3) {
+      lines.push({
+        cls: 'warn',
+        text: '國家機器啟動大規模催淚彈驅離與拘留行動，秩序崩潰值急速攀升，社會對弱勢抗議者的同情反彈。'
+      });
+    } else if (maxStateLv === 4) {
+      lines.push({
+        cls: 'danger',
+        text: '當局展開高強度球彈槍清場、宵禁與強硬立法收網，雖然壓制了讓步空間，卻引爆劇烈社會反彈與動盪。'
+      });
+    }
+
+    return lines;
+  }
+
   function openResolutionModal(snap) {
-    $('resRoundTag').textContent = `ROUND ${snap.round} 結算`;
+    $('resRoundTag').textContent = `ROUND ${snap.round} 決策結果`;
     $('resHeadline').textContent = ROUNDS[snap.round - 1].title;
 
     $('resTriggers').innerHTML = snap.triggers
       .map((t) => `<div class="trigger-alert ${t.type}"><strong>${t.title}</strong><p>${t.desc}</p></div>`)
       .join('');
 
+    const narrative = buildOutcomeNarrative(snap);
+    $('resOutcomeNarrative').innerHTML = narrative
+      .map((n) => `<div class="res-outcome-item ${n.cls}">${n.text}</div>`)
+      .join('');
+
     $('resDeltas').innerHTML = `
       <div class="res-delta-box">
         <span>政府讓步度</span><strong>${snap.after.concession}%</strong>
-        <small style="color:${snap.actualDelta.concession >= 0 ? 'var(--emerald)' : 'var(--bfm-red)'}">${formatSigned(snap.actualDelta.concession)}</small>
+        <small style="color:${snap.actualDelta.concession >= 0 ? 'var(--emerald)' : 'var(--bfm-red)'}">本回合 ${formatSigned(snap.actualDelta.concession)}</small>
       </div>
       <div class="res-delta-box">
         <span>社會正當性</span><strong>${snap.after.legitimacy}%</strong>
-        <small style="color:${snap.actualDelta.legitimacy >= 0 ? 'var(--emerald)' : 'var(--bfm-red)'}">${formatSigned(snap.actualDelta.legitimacy)}</small>
+        <small style="color:${snap.actualDelta.legitimacy >= 0 ? 'var(--emerald)' : 'var(--bfm-red)'}">本回合 ${formatSigned(snap.actualDelta.legitimacy)}</small>
       </div>
       <div class="res-delta-box">
         <span>秩序崩潰值</span><strong>${snap.after.collapse}%</strong>
-        <small style="color:${snap.actualDelta.collapse > 0 ? 'var(--bfm-red)' : 'var(--emerald)'}">${formatSigned(snap.actualDelta.collapse)}</small>
+        <small style="color:${snap.actualDelta.collapse > 0 ? 'var(--bfm-red)' : 'var(--emerald)'}">本回合 ${formatSigned(snap.actualDelta.collapse)}</small>
       </div>
     `;
-
-    $('resBreakdown').innerHTML = snap.breakdown
-      .map((b) => `
-        <div class="res-row">
-          <div><strong>${b.name}</strong> · Level ${b.lv}</div>
-          <div class="res-row-nums">讓 ${formatSigned(b.c)} / 正 ${formatSigned(b.l)} / 崩 ${formatSigned(b.x)}</div>
-        </div>
-      `)
-      .join('');
 
     $('btnProceedNext').textContent = snap.round === 3 ? '印製 11 月特別頭版 →' : `進入第 ${snap.round + 1} 回合 →`;
     state.showingResultModal = true;
@@ -1135,7 +1217,7 @@
     stopIntroTimer();
     state.round = 1;
     state.concession = 0;
-    state.legitimacy = 85;
+    state.legitimacy = 75;
     state.collapse = 10;
     state.lastDelta = { concession: 0, legitimacy: 0, collapse: 0 };
     state.choices = {};

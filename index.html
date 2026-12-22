@@ -365,6 +365,7 @@
               <div class="gauge-marker" style="left: 40%"><span>40</span></div>
               <div class="gauge-marker key" style="left: 60%"><span>60</span></div>
             </div>
+            <div class="hg-status-line" id="statusConcession">愛麗舍宮態度強硬，對和平訴求近乎已讀不回</div>
             <div class="hg-trend" id="trendConcession"></div>
           </div>
         </article>
@@ -388,16 +389,17 @@
               <text class="arc-tick-lbl" x="56" y="16">40%</text>
             </svg>
             <div class="hg-big-num">
-              <span id="valLegitimacy">85</span><small>%</small>
+              <span id="valLegitimacy">75</span><small>%</small>
             </div>
           </div>
 
           <div class="hg-bar-section">
             <div class="gauge-track">
-              <div class="gauge-fill fill-sage" id="barLegitimacy" style="width: 85%"></div>
+              <div class="gauge-fill fill-sage" id="barLegitimacy" style="width: 75%"></div>
               <div class="gauge-marker danger" style="left: 40%"><span>40</span></div>
               <div class="gauge-marker key" style="left: 50%"><span>50</span></div>
             </div>
+            <div class="hg-status-line" id="statusLegitimacy">社會目前對學生與老師較為包容，輿論普遍同情</div>
             <div class="hg-trend" id="trendLegitimacy"></div>
           </div>
         </article>
@@ -434,6 +436,7 @@
               <div class="gauge-marker warn" style="left: 60%"><span>60</span></div>
               <div class="gauge-marker danger" style="left: 75%"><span>75</span></div>
             </div>
+            <div class="hg-status-line" id="statusCollapse">街頭整體平靜，衝突尚控制在體制內範圍</div>
             <div class="hg-trend" id="trendCollapse"></div>
           </div>
         </article>
@@ -589,8 +592,8 @@
       </div>
       <div class="res-body">
         <div id="resTriggers" class="res-triggers"></div>
+        <div id="resOutcomeNarrative" class="res-outcome-narrative"></div>
         <div class="res-deltas" id="resDeltas"></div>
-        <div id="resBreakdown" class="res-breakdown-grid"></div>
       </div>
       <div class="modal-footer">
         <button class="icon-btn" id="btnUndoFromModal">↺ 撤銷修改</button>
@@ -633,10 +636,10 @@
             <tr><th>層級</th><th>抗議方（學生／工會／激進派）</th><th>國家方（政府／軍警）</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Lv.1</strong></td><td>讓步 <code>+2%</code> · 正當 <code>+5%</code> · 崩潰 <code>0%</code></td><td>讓步 <code>0%</code> · 正當 <code>-5%</code> · 崩潰 <code>0%</code></td></tr>
-            <tr><td><strong>Lv.2</strong></td><td>讓步 <code>+10%</code> · 正當 <code>-5%</code> · 崩潰 <code>+10%</code></td><td>讓步 <code>+5%</code> · 正當 <code>0%</code> · 崩潰 <code>+5%</code></td></tr>
-            <tr><td><strong>Lv.3</strong></td><td>讓步 <code>+15%</code> · 正當 <code>-20%</code> · 崩潰 <code>+25%</code></td><td>讓步 <code>-5%</code> · 正當 <code>+5%</code> · 崩潰 <code>+20%</code></td></tr>
-            <tr><td><strong>Lv.4</strong></td><td>讓步 <code>+5%</code> · 正當 <code>-35%</code> · 崩潰 <code>+35%</code></td><td>讓步 <code>-10%</code> · 正當 <code>+15%</code> · 崩潰 <code>+30%</code></td></tr>
+            <tr><td><strong>Lv.1 體制內和平</strong></td><td>讓步 <code>+2%</code> · 正當 <code>+5%</code> · 崩潰 <code>0%</code></td><td>讓步 <code>0%</code> · 正當 <code>-5%</code> · 崩潰 <code>0%</code></td></tr>
+            <tr><td><strong>Lv.2 非物理阻斷</strong></td><td>讓步 <code>+12%</code> · 正當 <code>-5%</code> · 崩潰 <code>+15%</code></td><td>讓步 <code>+5%</code> · 正當 <code>0%</code> · 崩潰 <code>+5%</code></td></tr>
+            <tr><td><strong>Lv.3 破壞物與象徵</strong></td><td>讓步 <code>+5%</code> · 正當 <code>-20%</code> · 崩潰 <code>+25%</code></td><td>讓步 <code>-5%</code> · 正當 <code>+5%</code> · 崩潰 <code>+20%</code></td></tr>
+            <tr><td><strong>Lv.4 針對人的暴力</strong></td><td>讓步 <code>-10%</code> · 正當 <code>-35%</code> · 崩潰 <code>+35%</code></td><td>讓步 <code>-10%</code> · 正當 <code>+15%</code> · 崩潰 <code>+30%</code></td></tr>
           </tbody>
         </table>
         <div class="rules-triggers-grid">

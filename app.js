@@ -1223,6 +1223,42 @@
     return ENDINGS.D;
   }
 
+  function computeFactionSuperegoPct(factionId) {
+    const c = state.concession;
+    const l = state.legitimacy;
+    const x = state.collapse;
+
+    let maxLv = 0;
+    let lastLv = 0;
+    state.history.forEach((h) => {
+      const lv = h.choices[factionId] || 0;
+      if (lv > maxLv) maxLv = lv;
+      if (lv > 0) lastLv = lv;
+    });
+
+    const calc = (id) => {
+      switch (id) {
+        case 'students':
+          return c * 1.4 + (l >= 45 ? 12 : 0) - (c < 10 ? 6 : 0);
+        case 'cfdt':
+          return c * 0.95 + Math.max(0, l - 25) * 0.65 - (maxLv >= 3 ? 35 : 0);
+        case 'cgt':
+          return c * 1.25 + (lastLv === 2 ? 18 : lastLv >= 3 ? 8 : 0);
+        case 'radicals':
+          return c * 0.8 + x * 0.58 - (l < 25 && c < 30 ? 25 : 0);
+        case 'government':
+          return (100 - c) * 0.65 + (100 - x) * 0.35;
+        case 'police':
+          return (100 - x) * 0.85 + (lastLv >= 2 && x < 60 ? 15 : 0);
+        case 'state_merged':
+          return ((100 - c) * 0.65 + (100 - x) * 0.35 + (100 - x) * 0.85 + (lastLv >= 2 && x < 60 ? 15 : 0)) / 2;
+        default:
+          return c;
+      }
+    };
+    return clamp(calc(factionId));
+  }
+
   function renderFinale() {
     const ending = evaluateEnding();
     $('npEndingTag').textContent = ending.tag;
@@ -1231,6 +1267,24 @@
     $('npDeck').textContent = ending.deck;
     $('npLeadText').innerHTML = ending.lead.map((p) => `<p>${p}</p>`).join('');
     $('npPsychText').innerHTML = `<p>${ending.psych}</p>`;
+
+    // Render all active factions' Superego completion progress bars on the public Front Page
+    const factions = getActiveFactions();
+    $('npSuperegoBars').innerHTML = factions.map((f) => {
+      const pct = computeFactionSuperegoPct(f.id);
+      const tier = pct >= 70 ? 'high' : pct >= 35 ? 'mid' : 'low';
+      return `
+        <div class="np-sb-item">
+          <div class="np-sb-row">
+            <span class="np-sb-name">${f.num} ${f.name}</span>
+            <span class="np-sb-pct ${tier}">${pct}%</span>
+          </div>
+          <div class="np-sb-track">
+            <div class="np-sb-fill ${tier}" style="width:${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
 
     $('npRedlineCallout').innerHTML = state.firstRedLine
       ? `<span>⚑ 首跨紅線（R${state.firstRedLine.round}）：<strong>${state.firstRedLine.names.join('、')}</strong></span>`
@@ -1249,6 +1303,8 @@
     const factions = getActiveFactions();
     $('superegoGrid').innerHTML = factions.map((f) => {
       const sideClass = f.side === 'state' ? 'state-side' : 'protest-side';
+      const pct = computeFactionSuperegoPct(f.id);
+      const tier = pct >= 70 ? 'high' : pct >= 35 ? 'mid' : 'low';
       const trail = state.history
         .map((h) => `<span class="trail-chip lv${h.choices[f.id]}">R${h.round}: Level ${h.choices[f.id]}</span>`)
         .join('');
@@ -1261,6 +1317,13 @@
           </div>
           <div class="se-goal">★ ${f.superego}</div>
           <div class="se-pressure">⚠ ${f.pressure}</div>
+          <div class="se-progress-row">
+            <div class="se-progress-top">
+              <span>超我完成進度</span>
+              <span class="np-sb-pct ${tier}">${pct}%</span>
+            </div>
+            <div class="np-sb-track"><div class="np-sb-fill ${tier}" style="width:${pct}%"></div></div>
+          </div>
           <div class="se-trail">${trail}</div>
         </article>
       `;

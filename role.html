@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>機密角色終端｜Psychoanalysis of Group TV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,900&family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bfm-navy: #061838;
+      --bfm-blue: #0047ab;
+      --bfm-blue-soft: #e6f0fc;
+      --bfm-red: #c61b12;
+      --bfm-red-soft: #fdeceb;
+      --emerald: #0e8a5f;
+      --emerald-soft: #e3f6ee;
+      --amber: #d97c0c;
+      --amber-soft: #fef2e1;
+      --ink: #0c1728;
+      --ink-soft: #435368;
+      --border: #cfd9e7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #061838;
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* Top BFMTV Mobile Header */
+    .tv-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #04122e 0%, #0b347a 60%, #04122e 100%);
+      border-bottom: 3px solid var(--bfm-red);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .tv-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tv-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .tv-logo strong {
+      margin-left: 4px;
+      padding: 0 4px;
+      background: #fff;
+      color: #083988;
+      border-radius: 2px;
+    }
+
+    .tv-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #b7d0f5;
+      letter-spacing: 0.06em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hdr-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 6px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .hdr-btn.active {
+      background: var(--bfm-red);
+      border-color: var(--bfm-red);
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Role Identity Card */
+    .card {
+      background: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .role-banner {
+      padding: 14px 16px 12px;
+      color: #fff;
+      background: linear-gradient(135deg, #b81910 0%, #7d0d07 100%);
+    }
+
+    .role-banner.state-side {
+      background: linear-gradient(135deg, #0c48a8 0%, #052052 100%);
+    }
+
+    .role-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .role-name {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .role-sub {
+      font-size: 12.5px;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .blurb {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .secret-box {
+      padding: 11px 13px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      transition: filter 0.2s ease;
+    }
+
+    body.privacy-on .secret-box.sensitive {
+      filter: blur(7px);
+      user-select: none;
+    }
+
+    .secret-box.superego {
+      border-left: 5px solid var(--bfm-red);
+      background: var(--bfm-red-soft);
+    }
+
+    .secret-box.pressure {
+      border-left: 5px solid var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .secret-box.theory {
+      border-left: 5px solid var(--bfm-blue);
+      background: var(--bfm-blue-soft);
+    }
+
+    .box-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--bfm-navy);
+      margin-bottom: 3px;
+    }
+
+    .secret-box p {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .secret-box.theory p {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    /* Round Tabs & Action Selector */
+    .section-bar {
+      background: var(--bfm-navy);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--bfm-blue);
+    }
+
+    .section-bar h2 {
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .section-bar span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #9dc2f5;
+    }
+
+    .round-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #e9eff7;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .round-tab {
+      font-family: inherit;
+      padding: 10px 6px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--ink-soft);
+      border-bottom: 3px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .round-tab strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .round-tab span {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .round-tab.active {
+      background: #fff;
+      color: var(--bfm-navy);
+      border-bottom-color: var(--bfm-red);
+    }
+
+    .tab-picked {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 2px;
+      background: var(--bfm-blue);
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .round-context {
+      padding: 10px 14px;
+      background: #f4f7fc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rc-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--bfm-red);
+    }
+
+    .rc-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--bfm-navy);
+      margin: 2px 0;
+    }
+
+    .rc-desc {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .action-list {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .act-card {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: #f7faff;
+      border: 2px solid var(--border);
+      border-left-width: 6px;
+      border-radius: 4px;
+      padding: 11px 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .act-card[data-lv="1"] { border-left-color: var(--emerald); }
+    .act-card[data-lv="2"] { border-left-color: var(--amber); }
+    .act-card[data-lv="3"] { border-left-color: var(--bfm-red); }
+    .act-card[data-lv="4"] { border-left-color: #7d0c06; }
+
+    .act-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .act-lv {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 2px;
+      background: var(--bfm-navy);
+      color: #fff;
+    }
+
+    .act-card[data-lv="3"] .act-lv,
+    .act-card[data-lv="4"] .act-lv {
+      background: var(--bfm-red);
+    }
+
+    .act-spectrum {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .act-card[data-lv="3"] .act-spectrum,
+    .act-card[data-lv="4"] .act-spectrum {
+      color: var(--bfm-red);
+    }
+
+    .act-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .act-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Active selected action card */
+    .act-card.selected[data-lv="1"] { background: var(--emerald); border-color: #085a3d; color: #fff; }
+    .act-card.selected[data-lv="2"] { background: var(--amber); border-color: #935105; color: #fff; }
+    .act-card.selected[data-lv="3"] { background: var(--bfm-red); border-color: #770d08; color: #fff; }
+    .act-card.selected[data-lv="4"] { background: #7f0d07; border-color: #3a0402; color: #fff; }
+
+    .act-card.selected .act-title,
+    .act-card.selected .act-desc,
+    .act-card.selected .act-spectrum {
+      color: #fff;
+    }
+
+    /* Sticky Bottom Decision Dock */
+    .decision-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, #d72b1e 0%, #99130a 100%);
+      color: #fff;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.38);
+    }
+
+    .decision-dock.empty {
+      background: #0c224a;
+    }
+
+    .dock-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .dock-text span {
+      font-size: 11.5px;
+      opacity: 0.9;
+    }
+
+    .dock-trail {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 5px 9px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    /* Role Picker Fallback (if opened without ?role=...) */
+    .picker-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .picker-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #fff;
+      border-radius: 4px;
+      border-left: 6px solid var(--bfm-red);
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .picker-link.state-side {
+      border-left-color: var(--bfm-blue);
+    }
+
+    .picker-link span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+  <header class="tv-header">
+    <div class="tv-brand">
+      <div class="tv-logo">Psychoanalysis of Group<strong>TV</strong></div>
+      <div class="tv-sub">CONFIDENTIEL · 2026 十月危機 專屬角色終端</div>
+    </div>
+    <div class="header-actions">
+      <button class="hdr-btn" id="btnPrivacy">👁 防偷窺</button>
+      <a class="hdr-btn" href="index.html">← 主畫面</a>
+    </div>
+  </header>
+
+  <main class="container" id="appRoot"></main>
+
+  <div class="decision-dock empty" id="decisionDock" style="display:none;">
+    <div class="dock-text">
+      <strong id="dockMain">請選擇本回合行動卡</strong>
+      <span id="dockSub">點擊上方 Lv.1–Lv.4 即可暫存本回合決定</span>
+    </div>
+    <div class="dock-trail" id="dockTrail">R1:- · R2:- · R3:-</div>
+  </div>
+
+  <script>
+    (function () {
+      const ROLES = {
+        students: {
+          id: 'students', num: '01', name: '高中生代表', side: 'protest',
+          sub: 'Lycéens · 賽納-聖但尼與全法校園',
+          blurb: '面對三分之二學校缺師資與破舊校舍，從馬約特省一路封校串連，走上街頭要求被聽見。',
+          superego: '迫使政府正面承諾補足師資與校舍經費，讓教室不再空著。',
+          pressure: '未成年人缺乏選票與政治話語權，純粹和平請願極易被體制無視。',
+          theory: '【情境論】在「主體性受阻」下，暴力往往不是預謀，而是被看見的最後手段。',
+          actions: [
+            { lv: 1, spec: '體制內和平', title: '請願、連署與和平舉牌', desc: '遞交校園陳情書、在街頭和平遊行舉起「缺老師」紙板標語。' },
+            { lv: 2, spec: '非物理阻斷', title: '全法高中封校與聯合罷課', desc: '透過社群串連各地高中封鎖校門、癱瘓教學秩序以迫使教育部回應。' },
+            { lv: 3, spec: '針對「物」破壞 · 跨過紅線', title: '校門焚燒路障與破壞公物', desc: '在被封鎖的校門前焚燒垃圾桶路障、衝撞市政設施製造媒體震撼。' },
+            { lv: 4, spec: '針對「人」傷害 · 全面升級', title: '投擲石塊煙火正面衝撞警方', desc: '與前線鎮暴警察爆發直接肢體與投擲物衝突，對抗全面升級。' }
+          ]
+        },
+        cfdt: {
+          id: 'cfdt', num: '02', name: '改良派工會 (CFDT)', side: 'protest',
+          sub: '務實協商路線 · 法國最大工會',
+          blurb: '偏好透過集體談判達成妥協，對 10/17 街頭暴力立場最為強硬譴責。',
+          superego: '爭取公務員解凍薪資與具體談判成果，且「必須與街頭暴力明確切割」。',
+          pressure: '若街頭失控卻不表態切割，會立刻喪失中產階級與社會大眾支持。',
+          theory: '【路線分歧】當溫和工會選擇體制內協商、街頭卻走向破壞，運動正當性將劇烈撕裂。',
+          actions: [
+            { lv: 1, spec: '體制內和平', title: '譴責暴力並重返總理府協商', desc: '發表正式聲明與街頭破壞切割，呼籲政府重啟談判桌對話。' },
+            { lv: 2, spec: '非物理阻斷', title: '發動有序跨業合法罷工日', desc: '號召紀律嚴明的公私部門跨業大罷工，以經濟代價向政府施壓。' },
+            { lv: 3, spec: '針對「物」破壞 · 跨過紅線', title: '默許激進封鎖與佔領公署', desc: '不再切割前線激進手段，默許群眾破壞交通設施與公署象徵。' },
+            { lv: 4, spec: '針對「人」傷害 · 全面升級', title: '放棄和平控場與警力對撞', desc: '全面退出體制協商，前線群眾與鎮暴警力爆發激烈物理衝突。' }
+          ]
+        },
+        cgt: {
+          id: 'cgt', num: '03', name: '激進派工會 (CGT)', side: 'protest',
+          sub: '革命工團主義 · 總罷工傳統',
+          blurb: '主導鐵路、能源與港口強硬動員，與 FSU 教師工會站在聲援學生第一線。',
+          superego: '透過全國跨業大罷工力挺學生，逼迫政府撤回 2027 緊縮預算。',
+          pressure: '如果政府始終寸步不讓，基層會員將質疑罷工無效而轉向更激烈手段。',
+          theory: '【夜間性的超我】議會制衡薄弱下，走上街頭與總罷工成為制度化的施壓管道。',
+          actions: [
+            { lv: 1, spec: '體制內和平', title: '口頭呼籲與廣場和平集會', desc: '發布聯合新聞稿聲援校園，於共和國廣場舉辦和平演說集會。' },
+            { lv: 2, spec: '非物理阻斷', title: '全國鐵路、港口與能源總罷工', desc: '切斷交通與物流命脈，串連 50 萬跨業勞工上街癱瘓經濟運作。' },
+            { lv: 3, spec: '針對「物」破壞 · 跨過紅線', title: '街頭築路障與衝擊財團據點', desc: '封鎖城市幹道並點燃路障，衝擊政府機關與大型企業總部。' },
+            { lv: 4, spec: '針對「人」傷害 · 全面升級', title: '前線糾察與鎮暴警力武力對峙', desc: '直接衝破警方防線，與防暴警察爆發激烈肢體與器械衝突。' }
+          ]
+        },
+        radicals: {
+          id: 'radicals', num: '04', name: '黃背心／激進派', side: 'protest',
+          sub: '反高生活成本 · 街頭自主行動者',
+          blurb: '深感被菁英與體制背叛，與學生及反緊縮抗議在十月街頭匯流。',
+          superego: '絕不信任體制內敷衍協商，必須製造足夠震撼迫使巴黎菁英妥協。',
+          pressure: '行動一旦失控，極易成為媒體與政客轉移焦點的「替罪羊」藉口。',
+          theory: '【替罪羊機制】暴力畫面一旦傳開，複雜的貧富與教育問題立刻被簡化成單一歸因。',
+          actions: [
+            { lv: 1, spec: '體制內和平', title: '和平發聲與公民廣場集結', desc: '在廣場高舉反高生活成本標語，與市民及新世界樂團和平同行。' },
+            { lv: 2, spec: '非物理阻斷', title: '佔領高速公路收費站與圓環', desc: '發起全國圓環封鎖與無暴力交通阻斷，打擊商業與通勤運作。' },
+            { lv: 3, spec: '針對「物」破壞 · 跨過紅線', title: '火燒路障、精品店與市政廳', desc: '點燃街頭路障、砸毀精品店櫥窗並波及利摩日歷史市政廳。' },
+            { lv: 4, spec: '針對「人」傷害 · 全面升級', title: '投擲汽油彈與襲擊鎮暴警車', desc: '向警車與防暴人員投擲燃燒瓶，讓街頭陷入全面流血混戰。' }
+          ]
+        },
+        government: {
+          id: 'government', num: '05', name: '馬克宏政府', side: 'state',
+          sub: '愛麗舍宮與總理府 · 行政當局',
+          blurb: '面臨財政赤字與 2027 緊縮預算壓力，既拿不出資源又不願在秩序上示弱。',
+          superego: '死守 2027 緊縮預算底線，絕不能在街頭暴力面前顯露軟弱。',
+          pressure: '過度強硬將引爆跨階層大匯流，並迫使輿論反彈同情未成年抗議者。',
+          theory: '【道德盲視與外在歸因】預算表上刪減 1,588 教職只是一行數字，卻在郊區化作無師教室。',
+          actions: [
+            { lv: 1, spec: '體制內拖延', title: '口頭研議與財政紀律敷衍', desc: '召開無實質讓步的會議，重申緊縮預算不變、對和平訴求冷處理。' },
+            { lv: 2, spec: '局部戒備微調', title: '最低級距薪資微調＋局部戒備', desc: '釋出有限度微調安撫基層，同時發布口頭警告與重點區戒備。' },
+            { lv: 3, spec: '強制驅離清場 · 跨過紅線', title: '歸咎反對黨並授權強力驅離', desc: '指控極左派煽動暴動，下令警方動用催淚彈驅離與大規模拘留。' },
+            { lv: 4, spec: '全面宵禁鎮壓 · 立法收網', title: '全國宵禁＋「破壞者付費」立法', desc: '授權高強度清場並加速通過連帶賠償與 691 號警械法案收網。' }
+          ]
+        },
+        police: {
+          id: 'police', num: '06', name: '鎮暴軍警', side: 'state',
+          sub: 'CRS / 憲兵隊 · 國家秩序執行者',
+          blurb: '高度服從國家權威而非社區信任；面對數十萬群眾與縱火承受巨大執法壓力。',
+          superego: '絕對服從國家命令、不惜一切代價迅速恢復街頭秩序。',
+          pressure: '面對縱火、挑釁與同袍受傷，極易在匿名面罩下滑向「過剩服從」。',
+          theory: '【代理人心態與去個人化】頭盔與指令讓責任感稀釋，面前的少年被簡化為「威脅」。',
+          actions: [
+            { lv: 1, spec: '克制戒護', title: '外圍戒護與基本動線隔離', desc: '維持遊行路線秩序與安全距離，克制不使用強制驅離武力。' },
+            { lv: 2, spec: '局部警戒', title: '舉牌警告與定點盤查封鎖', desc: '部署盾牌防線、封鎖重點街口並對可疑人員進行局部盤查警告。' },
+            { lv: 3, spec: '催淚彈驅離 · 跨過紅線', title: '大規模催淚彈驅離與拘留', desc: '單日發射逾 2 萬枚催淚彈驅散群眾，大規模包圍拘留示威者。' },
+            { lv: 4, spec: '全面武力鎮壓 · 過剩服從', title: '近距離 LBD 球彈槍與震撼彈清場', desc: '在濃煙高壓下近距離發射防暴球彈槍與震撼彈，強力全面鎮壓。' }
+          ]
+        }
+      };
+
+      const ROUNDS = [
+        { num: 1, label: '8–9月 封校罷工', date: '2026 年 8 月底 — 9 月底', title: '封校浪潮與 9/29 全國大罷工', desc: '馬約特省罷課蔓延至全法高中；9 月底 150 場以上示威爆發，逾百人被捕。' },
+        { num: 2, label: '10月上 少年重傷', date: '2026 年 10 月上半', title: '少年重傷與拘留 7,950 人', desc: '累計拘留 7,950 人（85.2% 未成年），朗斯與圖爾少年重傷，工會路線分歧浮現。' },
+        { num: 3, label: '10/17 市政廳之火', date: '2026 年 10 月 17 日', title: '55 萬人上街、利摩日市政廳起火', desc: '全國 55 萬人上街，警方單日發射 2.2 萬枚催淚彈，各方開始尋找「替罪羊」。' }
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      const roleKey = params.get('role');
+      const role = ROLES[roleKey];
+      const root = document.getElementById('appRoot');
+      const dock = document.getElementById('decisionDock');
+
+      // Privacy toggle
+      const btnPrivacy = document.getElementById('btnPrivacy');
+      btnPrivacy.addEventListener('click', () => {
+        const on = document.body.classList.toggle('privacy-on');
+        btnPrivacy.classList.toggle('active', on);
+        btnPrivacy.textContent = on ? '🙈 已遮蔽機密' : '👁 防偷窺';
+      });
+
+      if (!role) {
+        root.innerHTML = `
+          <div class="card">
+            <div class="section-bar">
+              <h2>請選擇你的陣營角色</h2>
+              <span>6 FACTIONS</span>
+            </div>
+            <div class="card-body">
+              <div class="picker-grid">
+                ${Object.values(ROLES).map(r => `
+                  <a class="picker-link ${r.side === 'state' ? 'state-side' : ''}" href="role.html?role=${r.id}">
+                    <div>#${r.num} ${r.name}</div>
+                    <span>進入查看 →</span>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      document.title = `#${role.num} ${role.name}｜Psychoanalysis of Group TV`;
+      const storageKey = `oct2026_choices_${role.id}`;
+      let savedChoices = {};
+      try {
+        savedChoices = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch (e) {
+        savedChoices = {};
+      }
+      let currentRound = 1;
+
+      function render() {
+        const rObj = ROUNDS[currentRound - 1];
+        const chosenLv = savedChoices[currentRound] || null;
+
+        root.innerHTML = `
+          <section class="card">
+            <div class="role-banner ${role.side === 'state' ? 'state-side' : ''}">
+              <div class="role-meta-row">
+                <span>DOSSIER #${role.num} · CONFIDENTIEL</span>
+                <span>${role.side === 'state' ? '國家機器 · ÉTAT' : '抗議陣營 · MOUVEMENT'}</span>
+              </div>
+              <h1 class="role-name">${role.name}</h1>
+              <div class="role-sub">${role.sub}</div>
+            </div>
+            <div class="card-body">
+              <p class="blurb">${role.blurb}</p>
+              <div class="secret-box superego sensitive">
+                <div class="box-label">★ 你的秘密超我（勝利執念 · 切勿洩漏）</div>
+                <p>${role.superego}</p>
+              </div>
+              <div class="secret-box pressure sensitive">
+                <div class="box-label">⚠ 內建情境壓力（你的弱點）</div>
+                <p>${role.pressure}</p>
+              </div>
+              <div class="secret-box theory">
+                <div class="box-label">§ 對應心理機制提示</div>
+                <p>${role.theory}</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-bar">
+              <h2>三回合行動選項卡</h2>
+              <span>選擇後向主持人報牌</span>
+            </div>
+            <div class="round-tabs">
+              ${ROUNDS.map(r => `
+                <button class="round-tab ${r.num === currentRound ? 'active' : ''}" data-r="${r.num}">
+                  <strong>ROUND ${r.num}</strong>
+                  <span>${r.label}</span>
+                  ${savedChoices[r.num] ? `<span class="tab-picked">已選 Lv.${savedChoices[r.num]}</span>` : ''}
+                </button>
+              `).join('')}
+            </div>
+            <div class="round-context">
+              <div class="rc-date">${rObj.date}</div>
+              <div class="rc-title">${rObj.title}</div>
+              <div class="rc-desc">${rObj.desc}</div>
+            </div>
+            <div class="action-list">
+              ${role.actions.map(act => `
+                <button class="act-card ${chosenLv === act.lv ? 'selected' : ''}" data-lv="${act.lv}">
+                  <div class="act-top">
+                    <span class="act-lv">Lv.${act.lv}</span>
+                    <span class="act-spectrum">${act.spec}</span>
+                  </div>
+                  <div class="act-title">${act.title}</div>
+                  <div class="act-desc">${act.desc}</div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+        `;
+
+        // Bind round tabs
+        root.querySelectorAll('.round-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentRound = Number(btn.dataset.r);
+            render();
+          });
+        });
+
+        // Bind action cards
+        root.querySelectorAll('.act-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const lv = Number(btn.dataset.lv);
+            savedChoices[currentRound] = lv;
+            try { localStorage.setItem(storageKey, JSON.stringify(savedChoices)); } catch (e) {}
+            render();
+          });
+        });
+
+        // Update bottom decision dock
+        dock.style.display = 'flex';
+        if (chosenLv) {
+          const act = role.actions[chosenLv - 1];
+          dock.classList.remove('empty');
+          document.getElementById('dockMain').textContent = `R${currentRound} 已鎖定：Lv.${chosenLv} ${act.title}`;
+          document.getElementById('dockSub').textContent = '倒數結束時請向主持人報出你的層級（可隨時點上方更改）';
+        } else {
+          dock.classList.add('empty');
+          document.getElementById('dockMain').textContent = `Round ${currentRound} 尚未選擇行動`;
+          document.getElementById('dockSub').textContent = '請閱讀情境後點擊上方 Lv.1–Lv.4 行動卡';
+        }
+        document.getElementById('dockTrail').textContent =
+          `R1:${savedChoices[1] ? 'Lv.' + savedChoices[1] : '-'} · R2:${savedChoices[2] ? 'Lv.' + savedChoices[2] : '-'} · R3:${savedChoices[3] ? 'Lv.' + savedChoices[3] : '-'}`;
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

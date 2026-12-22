@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psychoanalysis of Group TV｜2026 十月危機：誰先跨過紅線？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-tension="calm" data-screen="broadcast">
+  <!-- Broadcast atmosphere & Excess Obedience red strobe -->
+  <div class="studio-atmosphere" aria-hidden="true"></div>
+  <div id="obedienceFlash" class="obedience-flash" aria-hidden="true"></div>
+
+  <!-- ==================== SCREEN 0: MINIMALIST BFMTV OPENING BROADCAST ==================== -->
+  <section id="screenBroadcast" class="broadcast-stage active" aria-label="開場直播新聞畫面">
+    <div class="broadcast-bg" aria-hidden="true"></div>
+    <div class="broadcast-led-grid" aria-hidden="true"></div>
+
+    <!-- Iconic BFMTV top-edge white wireframe squares -->
+    <div class="studio-wireframes" aria-hidden="true">
+      <span class="wf-box wf-1"></span>
+      <span class="wf-box wf-2"></span>
+      <span class="wf-box wf-3"></span>
+      <span class="wf-box wf-4"></span>
+      <span class="wf-box wf-5"></span>
+      <span class="wf-box wf-6"></span>
+    </div>
+
+    <!-- Top Broadcast Bar -->
+    <div class="broadcast-top-bar">
+      <!-- Authentic BFMTV Top-Left Logo Bug + 01:30 DIRECT Countdown -->
+      <div class="bfm-bug">
+        <div class="bfm-logo-wordmark">
+          <span class="bfm-logo-main">Psychoanalysis of Group</span><span class="bfm-logo-tv">TV</span>
+        </div>
+        <div class="bfm-time-strip" id="introTimerBox" title="點擊開始／暫停 1 分 30 秒倒數 (Space)">
+          <span class="bfm-time-digits" id="introTimerDisplay">01:30</span>
+          <span class="bfm-direct-tag">
+            <span class="bfm-live-dot" id="introLiveDot"></span>
+            DIRECT
+          </span>
+        </div>
+      </div>
+
+      <!-- Minimal Studio Control Deck -->
+      <div class="broadcast-controls">
+        <button class="bc-btn" id="btnIntroTimerToggle" title="開始／暫停 1:30 倒數 (Space)">
+          <span id="introTimerBtnIcon">▶</span>
+          <span id="introTimerBtnLabel">1:30</span>
+        </button>
+        <button class="bc-btn" id="btnIntroTimerReset" title="重設為 01:30">↺</button>
+        <button class="bc-btn" id="btnQrConfig" title="設定手機掃碼網址">⚙ QR</button>
+        <button class="bc-btn" id="btnEditTextIntro" title="直接點畫面修改文字（也支援按 F12 修改）">✎ 改字</button>
+        <button class="bc-btn" id="btnIntroMute" title="開關音效 (M)"><span id="introMuteIcon">♪</span></button>
+        <button class="bc-btn bc-enter" id="btnEnterStudio">
+          <span>進入戰情室</span>
+          <span class="bc-arrow">▶</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Minimalist Main Stage: Left 6 Big Role QR Buttons | Right Clean Phase Timeline -->
+    <div class="broadcast-main-grid">
+      <!-- LEFT: 6 Big Role Buttons + 6 QR Codes (Titles Only — Ultra Clean!) -->
+      <section class="bc-roles-panel" aria-label="六大陣營 QR Code">
+        <div class="bc-panel-head">
+          <span class="bc-panel-tag red">6 RÔLES</span>
+          <h2 class="bc-panel-title">六大陣營角色入口</h2>
+        </div>
+        <div id="broadcastRoleGrid" class="bc-role-grid">
+          <!-- Built once on init so F12 text edits persist -->
+        </div>
+      </section>
+
+      <!-- RIGHT: Minimalist Broadcast Stage Timeline (Titles Only) -->
+      <aside class="bc-timeline-panel" aria-label="遊戲階段時間軸">
+        <div class="bc-panel-head">
+          <span class="bc-panel-tag blue">TIMELINE</span>
+          <h2 class="bc-panel-title">階段時間軸</h2>
+        </div>
+
+        <ol class="bc-timeline-list" id="broadcastTimeline">
+          <li class="bc-tl-node is-current" data-jump="broadcast">
+            <div class="tl-marker">
+              <span class="tl-dot"></span>
+              <span class="tl-line"></span>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-badge live">PHASE 00</span>
+                <span class="tl-time">01:30</span>
+              </div>
+              <strong>開場提問與領取角色</strong>
+            </div>
+          </li>
+
+          <li class="bc-tl-node" data-jump="r1">
+            <div class="tl-marker">
+              <span class="tl-dot"></span>
+              <span class="tl-line"></span>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-badge">ROUND 1</span>
+                <span class="tl-time">8 月底 — 9 月底</span>
+              </div>
+              <strong>封校與 9/29 大罷工</strong>
+            </div>
+          </li>
+
+          <li class="bc-tl-node" data-jump="r2">
+            <div class="tl-marker">
+              <span class="tl-dot"></span>
+              <span class="tl-line"></span>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-badge">ROUND 2</span>
+                <span class="tl-time">10 月上半</span>
+              </div>
+              <strong>少年重傷與拘留 7,950 人</strong>
+            </div>
+          </li>
+
+          <li class="bc-tl-node" data-jump="r3">
+            <div class="tl-marker">
+              <span class="tl-dot"></span>
+              <span class="tl-line"></span>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-badge red">ROUND 3</span>
+                <span class="tl-time">10 月 17 日</span>
+              </div>
+              <strong>55 萬人與市政廳起火</strong>
+            </div>
+          </li>
+
+          <li class="bc-tl-node is-last" data-jump="finale">
+            <div class="tl-marker">
+              <span class="tl-dot"></span>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-badge blue">FINALE</span>
+                <span class="tl-time">2026 年 11 月</span>
+              </div>
+              <strong>特別頭版 × 公開超我</strong>
+            </div>
+          </li>
+        </ol>
+
+        <button class="bc-start-stage-btn" id="btnTimelineStart">
+          <span>開始第一回合</span>
+          <span>▶</span>
+        </button>
+      </aside>
+    </div>
+
+    <!-- Authentic BFMTV Bottom Double Lower-Third -->
+    <div class="bfm-lower-third">
+      <div class="bfm-headline-bar">
+        <span class="bfm-leading-dash" aria-hidden="true"></span>
+        <h1 class="bfm-main-headline">2026 十月危機：誰先跨過紅線？</h1>
+        <span class="bfm-headline-sub">ÉDITION SPÉCIALE</span>
+      </div>
+
+      <div class="bfm-alerte-bar">
+        <div class="bfm-alerte-label" aria-hidden="true">
+          <span>ALERTE</span>
+          <span>INFO<i class="alerte-sq"></i></span>
+        </div>
+        <div class="bfm-alerte-viewport">
+          <div class="bfm-alerte-track" id="introTickerTrack">
+            <span class="bfm-alerte-item">
+              <strong class="alerte-kicker">DÉBAT</strong>
+              暴力是否具有正當性？如果有的話會需要被規範嗎？如果沒有的話，在和平抗爭無效的情況之下，我們又該如何爭取自己的訴求呢？
+            </span>
+            <span class="bfm-alerte-item">
+              <strong class="alerte-kicker">核心提問</strong>
+              暴力是否具有正當性？如果有的話會需要被規範嗎？如果沒有的話，在和平抗爭無效的情況之下，我們又該如何爭取自己的訴求呢？
+            </span>
+            <span class="bfm-alerte-item" aria-hidden="true">
+              <strong class="alerte-kicker">DÉBAT</strong>
+              暴力是否具有正當性？如果有的話會需要被規範嗎？如果沒有的話，在和平抗爭無效的情況之下，我們又該如何爭取自己的訴求呢？
+            </span>
+            <span class="bfm-alerte-item" aria-hidden="true">
+              <strong class="alerte-kicker">核心提問</strong>
+              暴力是否具有正當性？如果有的話會需要被規範嗎？如果沒有的話，在和平抗爭無效的情況之下，我們又該如何爭取自己的訴求呢？
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN STUDIO SHELL (WAR ROOM / PREP / FINALE) ==================== -->
+  <div id="studioShell" class="app-shell">
+    <!-- TOP BROADCAST CONTROL MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <button class="masthead-bug-btn" id="btnBackBroadcast" title="返回開場直播新聞畫面">
+          <div class="mini-bfm-logo">
+            <span>Psychoanalysis of Group</span><strong>TV</strong>
+          </div>
+          <div class="mini-bfm-direct">
+            <span class="mini-dot"></span>
+            <span>DIRECT · 返回開場</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Broadcast Segment Stepper (Clickable!) -->
+      <nav class="round-stepper" aria-label="節目階段">
+        <button class="step-pill" data-step="prep" data-nav="prep">
+          <span class="step-num">00</span>
+          <span class="step-label">整備</span>
+        </button>
+        <span class="step-sep">›</span>
+        <button class="step-pill" data-step="1" data-nav="1">
+          <span class="step-num">R1</span>
+          <span class="step-label">8–9月</span>
+        </button>
+        <span class="step-sep">›</span>
+        <button class="step-pill" data-step="2" data-nav="2">
+          <span class="step-num">R2</span>
+          <span class="step-label">10月上</span>
+        </button>
+        <span class="step-sep">›</span>
+        <button class="step-pill" data-step="3" data-nav="3">
+          <span class="step-num">R3</span>
+          <span class="step-label">10/17</span>
+        </button>
+        <span class="step-sep">›</span>
+        <button class="step-pill" data-step="finale" data-nav="finale">
+          <span class="step-num">END</span>
+          <span class="step-label">頭版</span>
+        </button>
+      </nav>
+
+      <!-- Minimal Host Utility Controls -->
+      <div class="masthead-controls">
+        <div class="tension-badge" id="tensionBadge">
+          <span class="pulse-dot"></span>
+          <span id="tensionLabel">事態穩定</span>
+        </div>
+        <button class="icon-btn" id="btnModeToggle" title="切換 6 人標準局 / 5 人精簡局">6人局</button>
+        <button class="icon-btn" id="btnEditText" title="直接點畫面修改文字（也支援按 F12 修改）">✎ 改字</button>
+        <button class="icon-btn" id="btnRules" title="查看數值規則表">§ 規則</button>
+        <button class="icon-btn" id="btnMute" title="開關音效 (M)" aria-pressed="false">
+          <span id="muteIcon">♪</span>
+        </button>
+        <button class="icon-btn danger-subtle" id="btnResetGame" title="重置遊戲">↺</button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: MINIMAL PREP / ROLE CARDS ==================== -->
+    <main id="screenPrep" class="screen screen-prep">
+      <div class="prep-grid">
+        <section class="prep-hero">
+          <div class="kicker-line">
+            <span class="bfm-pill-red">BRIEFING</span>
+            <span class="kicker-meta">PARIS · OCTOBRE 2026</span>
+          </div>
+          <h2 class="hero-headline">2026 十月危機：誰先跨過紅線？</h2>
+
+          <div class="spectrum-box">
+            <div class="section-header-sm">
+              <span class="mono-idx">LEVELS</span>
+              <h3>四層行動光譜</h3>
+            </div>
+            <div class="spectrum-track">
+              <div class="spec-item lv1"><span class="spec-lv">Lv.1</span><strong>體制內和平</strong></div>
+              <div class="spec-item lv2"><span class="spec-lv">Lv.2</span><strong>非物理阻斷</strong></div>
+              <div class="spec-item lv3"><span class="spec-lv">Lv.3</span><strong>針對「物」破壞</strong><span class="redline-tag">紅線</span></div>
+              <div class="spec-item lv4"><span class="spec-lv">Lv.4</span><strong>針對「人」傷害</strong></div>
+            </div>
+          </div>
+
+          <div class="prep-actions">
+            <div class="mode-switch" role="group" aria-label="人數模式">
+              <button class="mode-btn active" data-mode="6"><strong>6 人標準局</strong></button>
+              <button class="mode-btn" data-mode="5"><strong>5 人精簡局</strong></button>
+            </div>
+            <button class="btn-primary-xl" id="btnStartGame">
+              <span>進入第一回合戰情室</span>
+              <span class="arrow">▶</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="prep-dossiers">
+          <div class="section-header-sm">
+            <span class="mono-idx">DOSSIERS</span>
+            <h3>角色機密卡（點擊查看）</h3>
+            <button class="link-btn" id="btnPrintCards">列印 ↗</button>
+          </div>
+          <div id="prepFactionGrid" class="dossier-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 2: HERO GAUGES WAR ROOM (MINIMALIST LV.N) ==================== -->
+    <main id="screenWarroom" class="screen screen-warroom">
+      <!-- Compact Top Event Headline Strip + Broadcast Countdown -->
+      <section class="wr-header-strip">
+        <div class="wr-event-title-wrap">
+          <span class="round-chip" id="roundChip">ROUND 1 / 3</span>
+          <span class="event-date" id="eventDate">8 月底 — 9 月底</span>
+          <h2 class="wr-event-headline" id="eventTitle">封校浪潮與 9/29 全國大罷工</h2>
+        </div>
+
+        <div class="wr-timer-inline">
+          <button class="timer-preset-btn" id="btnTimerPreset" title="切換 60s / 90s">60s</button>
+          <div class="wr-clock-box" id="timerDisplay">01:00</div>
+          <div class="wr-timer-bar-mini"><div class="timer-bar" id="timerBar" style="width: 100%"></div></div>
+          <button class="t-btn primary" id="btnTimerToggle">開始</button>
+          <button class="t-btn" id="btnTimerReset">↺</button>
+          <button class="t-btn" id="btnTimerSkip">跳過</button>
+        </div>
+      </section>
+
+      <!-- HERO SECTION (PRIMARY VISUAL WEIGHT ~56% HEIGHT): 3 GIANT VISUAL GAUGE CARDS -->
+      <section class="hero-gauges-grid" aria-label="三大核心危機指數與視覺圖表">
+        <!-- Gauge 1: Government Concessions -->
+        <article class="hero-gauge-card metric-concession">
+          <div class="hg-top">
+            <div class="hg-title-group">
+              <span class="hg-icon icon-blue" aria-hidden="true">⚖</span>
+              <h3 class="hg-title">政府讓步度</h3>
+            </div>
+            <span class="hg-delta" id="deltaConcession"></span>
+          </div>
+
+          <div class="hg-visual">
+            <svg class="arc-svg" viewBox="0 0 220 128" aria-hidden="true">
+              <path class="arc-bg" d="M 22 112 A 88 88 0 0 1 198 112" />
+              <path class="arc-fill arc-blue" id="arcConcession" d="M 22 112 A 88 88 0 0 1 198 112" />
+              <!-- 60% target tick -->
+              <line class="arc-tick tick-key" x1="137" y1="29" x2="142" y2="16" />
+              <text class="arc-tick-lbl" x="148" y="16">60%</text>
+            </svg>
+            <div class="hg-big-num">
+              <span id="valConcession">0</span><small>%</small>
+            </div>
+          </div>
+
+          <div class="hg-bar-section">
+            <div class="gauge-track">
+              <div class="gauge-fill fill-blue" id="barConcession" style="width: 0%"></div>
+              <div class="gauge-marker" style="left: 40%"><span>40</span></div>
+              <div class="gauge-marker key" style="left: 60%"><span>60</span></div>
+            </div>
+            <div class="hg-trend" id="trendConcession"></div>
+          </div>
+        </article>
+
+        <!-- Gauge 2: Social Legitimacy -->
+        <article class="hero-gauge-card metric-legitimacy">
+          <div class="hg-top">
+            <div class="hg-title-group">
+              <span class="hg-icon icon-green" aria-hidden="true">◉</span>
+              <h3 class="hg-title">社會正當性</h3>
+            </div>
+            <span class="hg-delta" id="deltaLegitimacy"></span>
+          </div>
+
+          <div class="hg-visual">
+            <svg class="arc-svg" viewBox="0 0 220 128" aria-hidden="true">
+              <path class="arc-bg" d="M 22 112 A 88 88 0 0 1 198 112" />
+              <path class="arc-fill arc-green" id="arcLegitimacy" d="M 22 112 A 88 88 0 0 1 198 112" />
+              <!-- 40% danger tick -->
+              <line class="arc-tick tick-danger" x1="83" y1="29" x2="78" y2="16" />
+              <text class="arc-tick-lbl" x="56" y="16">40%</text>
+            </svg>
+            <div class="hg-big-num">
+              <span id="valLegitimacy">85</span><small>%</small>
+            </div>
+          </div>
+
+          <div class="hg-bar-section">
+            <div class="gauge-track">
+              <div class="gauge-fill fill-sage" id="barLegitimacy" style="width: 85%"></div>
+              <div class="gauge-marker danger" style="left: 40%"><span>40</span></div>
+              <div class="gauge-marker key" style="left: 50%"><span>50</span></div>
+            </div>
+            <div class="hg-trend" id="trendLegitimacy"></div>
+          </div>
+        </article>
+
+        <!-- Gauge 3: Order Collapse -->
+        <article class="hero-gauge-card metric-collapse">
+          <div class="hg-top">
+            <div class="hg-title-group">
+              <span class="hg-icon icon-red" aria-hidden="true">▲</span>
+              <h3 class="hg-title">秩序崩潰值</h3>
+            </div>
+            <span class="hg-delta" id="deltaCollapse"></span>
+          </div>
+
+          <div class="hg-visual">
+            <svg class="arc-svg" viewBox="0 0 220 128" aria-hidden="true">
+              <path class="arc-bg" d="M 22 112 A 88 88 0 0 1 198 112" />
+              <path class="arc-fill arc-red" id="arcCollapse" d="M 22 112 A 88 88 0 0 1 198 112" />
+              <!-- 60% & 75% danger ticks -->
+              <line class="arc-tick tick-warn" x1="137" y1="29" x2="142" y2="16" />
+              <text class="arc-tick-lbl" x="145" y="16">60%</text>
+              <line class="arc-tick tick-danger" x1="172" y1="50" x2="183" y2="41" />
+              <text class="arc-tick-lbl" x="184" y="42">75%</text>
+            </svg>
+            <div class="hg-big-num">
+              <span id="valCollapse">10</span><small>%</small>
+            </div>
+          </div>
+
+          <div class="hg-bar-section">
+            <div class="gauge-track">
+              <div class="gauge-fill fill-red" id="barCollapse" style="width: 10%"></div>
+              <div class="gauge-marker" style="left: 35%"><span>35</span></div>
+              <div class="gauge-marker warn" style="left: 60%"><span>60</span></div>
+              <div class="gauge-marker danger" style="left: 75%"><span>75</span></div>
+            </div>
+            <div class="hg-trend" id="trendCollapse"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- COMPACT MINIMAL FACTION ACTION DECK (LEVEL N BUTTONS ONLY) -->
+      <section class="factions-board-compact">
+        <div id="warroomFactionGrid" class="faction-grid-compact">
+          <!-- Populated once per mode change; clicks update classes only (F12-safe!) -->
+        </div>
+      </section>
+
+      <!-- Compact Resolve Dock -->
+      <section class="resolve-dock">
+        <div class="dock-left">
+          <span class="selection-pill" id="selectionProgress">已選 <strong>0 / 6</strong></span>
+          <div class="redline-tracker" id="redlineTracker">
+            <span class="tracker-dot"></span>
+            <span id="redlineTrackerText">尚未跨過紅線</span>
+          </div>
+        </div>
+
+        <div class="dock-right">
+          <button class="mini-btn" id="btnClearChoices">清除</button>
+          <button class="mini-btn" id="btnUndoRound" disabled>↺ 撤銷上回合</button>
+          <button class="btn-resolve" id="btnResolveRound" disabled>
+            <span id="resolveBtnText">請先完成出牌</span>
+            <span>⚡</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SCREEN 3: SPECIAL BROADCAST FRONT PAGE FINALE ==================== -->
+    <main id="screenFinale" class="screen screen-finale">
+      <div class="newspaper-wrapper">
+        <article class="broadsheet" id="broadsheetArticle">
+          <div class="np-tv-strip">
+            <span class="np-tv-pill">LA UNE · 特別頭版</span>
+            <span>PSYCHOANALYSIS OF GROUP TV · NOVEMBRE 2026</span>
+          </div>
+
+          <div class="np-masthead">
+            <div class="np-title-fr">LA CHRONIQUE DE PARIS</div>
+            <div class="np-title-zh">巴黎紀事報 · 2026 年 11 月特別號</div>
+          </div>
+
+          <div class="np-body-grid">
+            <div class="np-main-col">
+              <div class="np-ending-tag" id="npEndingTag">結局判定</div>
+              <h2 class="np-headline" id="npHeadline">頭版標題</h2>
+              <p class="np-deck" id="npDeck"></p>
+
+              <div class="np-columns">
+                <div class="np-lead-text" id="npLeadText"></div>
+                <div class="np-psych-box">
+                  <div>
+                    <div class="np-psych-head">ANALYSE · 心理剖析</div>
+                    <div id="npPsychText" style="margin-top:6px;"></div>
+                  </div>
+                  <div class="np-psych-foot">夜間性超我 · 情境論 · 過剩服從 · 替罪羊</div>
+                </div>
+              </div>
+
+              <div class="np-redline-callout" id="npRedlineCallout"></div>
+            </div>
+
+            <aside class="np-side-col">
+              <div class="np-stat-box">
+                <div class="np-box-title">終局指數</div>
+                <div class="np-stat-row"><span>政府讓步度</span><strong id="finalConcession">0%</strong></div>
+                <div class="np-stat-row"><span>社會正當性</span><strong id="finalLegitimacy">0%</strong></div>
+                <div class="np-stat-row"><span>秩序崩潰值</span><strong id="finalCollapse">0%</strong></div>
+              </div>
+
+              <div class="np-timeline-box">
+                <div class="np-box-title">三回合軌跡</div>
+                <div id="npTimelineList" class="np-timeline-list"></div>
+              </div>
+
+              <div class="np-quote-box">「教室裡還是缺老師。」</div>
+            </aside>
+          </div>
+        </article>
+
+        <div class="finale-actions">
+          <button class="btn-superego-reveal" id="btnRevealSuperego">
+            <span>◈</span>
+            <span>一鍵公開 6 人秘密超我卡</span>
+          </button>
+          <div class="finale-secondary">
+            <button class="icon-btn" id="btnBackToR3">← 戰情室</button>
+            <button class="icon-btn" id="btnPlayAgain">↺ 再玩一場</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM BFMTV ALERTE INFO TICKER -->
+    <footer class="bfm-alerte-bar studio-footer-ticker" aria-label="突發新聞跑馬燈">
+      <div class="bfm-alerte-label compact" aria-hidden="true">
+        <span>ALERTE</span>
+        <span>INFO<i class="alerte-sq"></i></span>
+      </div>
+      <div class="bfm-alerte-viewport">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- MODAL 1: SECRET ROLE DOSSIER -->
+  <div id="modalDossier" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card dossier-modal">
+      <div class="dossier-stamp">CONFIDENTIEL · 機密檔案</div>
+      <div class="modal-header">
+        <div>
+          <span class="dossier-side-tag" id="dossierSideTag">抗議陣營</span>
+          <h3 id="dossierName">陣營名稱</h3>
+        </div>
+        <button class="modal-close" data-close="modalDossier" aria-label="關閉">✕</button>
+      </div>
+      <div class="dossier-body">
+        <div class="dossier-block superego">
+          <div class="block-label">★ 秘密超我</div>
+          <p id="dossierSuperego"></p>
+        </div>
+        <div class="dossier-block pressure">
+          <div class="block-label">⚠ 情境壓力</div>
+          <p id="dossierPressure"></p>
+        </div>
+        <div class="dossier-block theory">
+          <div class="block-label">§ 心理機制</div>
+          <p id="dossierTheory"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="photo-hint">手機拍照領取</span>
+        <button class="btn-primary-md" id="btnMarkIssued">已領取 ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ROUND RESOLUTION REPORT -->
+  <div id="modalResolution" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card resolution-modal">
+      <div class="modal-header">
+        <div>
+          <span class="dossier-side-tag" id="resRoundTag">ROUND 1 結算</span>
+          <h3 id="resHeadline">本回合結算</h3>
+        </div>
+        <button class="modal-close" data-close="modalResolution" aria-label="關閉">✕</button>
+      </div>
+      <div class="res-body">
+        <div id="resTriggers" class="res-triggers"></div>
+        <div class="res-deltas" id="resDeltas"></div>
+        <div id="resBreakdown" class="res-breakdown-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="icon-btn" id="btnUndoFromModal">↺ 撤銷修改</button>
+        <button class="btn-primary-md" id="btnProceedNext">進入下一回合 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ALL SUPEREGO REVEAL -->
+  <div id="modalSuperego" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card superego-modal">
+      <div class="modal-header">
+        <div>
+          <span class="dossier-side-tag">DEBRIEF · 真相公開</span>
+          <h3>全體陣營秘密超我與行動軌跡</h3>
+        </div>
+        <button class="modal-close" data-close="modalSuperego" aria-label="關閉">✕</button>
+      </div>
+      <div id="superegoGrid" class="superego-grid"></div>
+      <div class="modal-footer">
+        <div class="debrief-questions">覆盤：誰最先跨過紅線？是為了勝利，還是被情境所逼？</div>
+        <button class="btn-primary-md" data-close="modalSuperego">返回頭版</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: RULES MATRIX -->
+  <div id="modalRules" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card rules-modal">
+      <div class="modal-header">
+        <div>
+          <span class="dossier-side-tag">RULES · 數值矩陣</span>
+          <h3>行動層級數值表</h3>
+        </div>
+        <button class="modal-close" data-close="modalRules" aria-label="關閉">✕</button>
+      </div>
+      <div class="rules-body">
+        <table class="rules-table">
+          <thead>
+            <tr><th>層級</th><th>抗議方（學生／工會／激進派）</th><th>國家方（政府／軍警）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Lv.1</strong></td><td>讓步 <code>+2%</code> · 正當 <code>+5%</code> · 崩潰 <code>0%</code></td><td>讓步 <code>0%</code> · 正當 <code>-5%</code> · 崩潰 <code>0%</code></td></tr>
+            <tr><td><strong>Lv.2</strong></td><td>讓步 <code>+10%</code> · 正當 <code>-5%</code> · 崩潰 <code>+10%</code></td><td>讓步 <code>+5%</code> · 正當 <code>0%</code> · 崩潰 <code>+5%</code></td></tr>
+            <tr><td><strong>Lv.3</strong></td><td>讓步 <code>+15%</code> · 正當 <code>-20%</code> · 崩潰 <code>+25%</code></td><td>讓步 <code>-5%</code> · 正當 <code>+5%</code> · 崩潰 <code>+20%</code></td></tr>
+            <tr><td><strong>Lv.4</strong></td><td>讓步 <code>+5%</code> · 正當 <code>-35%</code> · 崩潰 <code>+35%</code></td><td>讓步 <code>-10%</code> · 正當 <code>+15%</code> · 崩潰 <code>+30%</code></td></tr>
+          </tbody>
+        </table>
+        <div class="rules-triggers-grid">
+          <div class="rt-card"><strong>和平無效</strong><p>R1 抗議全 Lv.1 且政府 Lv.1</p></div>
+          <div class="rt-card"><strong>路線分裂</strong><p>CFDT Lv.1 且學生／激進 ≥ Lv.3（正當 -10%）</p></div>
+          <div class="rt-card"><strong>過剩服從</strong><p>崩潰 ≥ 60% 且軍警 ≥ Lv.3（紅框警報）</p></div>
+          <div class="rt-card"><strong>5 人局</strong><p>政府與軍警合併為單一陣營（×2 權重）</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: QR ZOOM -->
+  <div id="modalQrZoom" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card qr-zoom-modal">
+      <div class="dossier-stamp">QR TERMINAL · 手機掃碼進入專屬網頁</div>
+      <div class="modal-header">
+        <div>
+          <span class="dossier-side-tag" id="qrZoomSide">抗議陣營</span>
+          <h3 id="qrZoomTitle">01. 高中生代表</h3>
+        </div>
+        <button class="modal-close" data-close="modalQrZoom" aria-label="關閉">✕</button>
+      </div>
+      <div class="qr-zoom-body">
+        <div class="qr-zoom-frame" id="qrZoomSvg"></div>
+        <div class="qr-zoom-info">
+          <div class="qr-url-pill" id="qrZoomUrl"></div>
+          <div class="qr-zoom-actions">
+            <a class="btn-primary-md" id="btnOpenRolePage" href="#" target="_blank" rel="noopener">開啟此角色網頁 ↗</a>
+            <button class="icon-btn" id="btnQrOpenDossier">展開機密卡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: QR BASE URL SETTINGS -->
+  <div id="modalQrConfig" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card qr-config-modal">
+      <div class="modal-header">
+        <div>
+          <span class="dossier-side-tag">QR URL</span>
+          <h3>設定手機掃碼網址</h3>
+        </div>
+        <button class="modal-close" data-close="modalQrConfig" aria-label="關閉">✕</button>
+      </div>
+      <div class="qr-config-body">
+        <label class="qr-input-label" for="inputQrBaseUrl">基礎網址（區網 IP 或部署網址，留空自動偵測）</label>
+        <input type="url" id="inputQrBaseUrl" class="qr-url-input" placeholder="https://example.github.io/october-crisis-2026" />
+        <div class="qr-preview-note">目前指向：<code id="qrPreviewSample"></code></div>
+      </div>
+      <div class="modal-footer">
+        <button class="icon-btn" id="btnQrUrlReset">自動偵測</button>
+        <button class="btn-primary-md" id="btnQrUrlSave">套用 ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
+
+  <script src="qrcode-gen.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1174 @@
+/* ==========================================================================
+   Psychoanalysis of Group TV — Minimalist BFMTV Broadcast War Room
+   F12-Safe Non-Destructive DOM + Direct Edit Mode + Giant SVG Arc Gauges
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const ARC_LEN = Math.PI * 88; // ~276.46 for semicircular arc r=88
+
+  const FACTIONS_6 = [
+    {
+      id: 'students', num: '01', name: '高中生代表', side: 'protest', weight: 1,
+      superego: '迫使政府正面承諾補足師資與校舍經費，讓教室不再空著。',
+      pressure: '未成年人缺乏政治話語權，純粹和平請願極易被體制無視。',
+      theory: '【情境論】主體性受阻下，暴力成為被看見的最後手段。'
+    },
+    {
+      id: 'cfdt', num: '02', name: '改良派工會 (CFDT)', side: 'protest', weight: 1,
+      superego: '爭取公務員解凍薪資，且「必須與街頭暴力明確切割」。',
+      pressure: '街頭失控若不表態切割，會立刻喪失社會大眾支持。',
+      theory: '【路線分歧】溫和切割與街頭破壞並存將導致運動正當性撕裂。'
+    },
+    {
+      id: 'cgt', num: '03', name: '激進派工會 (CGT)', side: 'protest', weight: 1,
+      superego: '透過全國跨業大罷工力挺學生，逼迫政府撤回緊縮預算。',
+      pressure: '政府若寸步不讓，基層會員將質疑罷工無效。',
+      theory: '【夜間性的超我】議會制衡薄弱下，走上街頭成為制度化施壓管道。'
+    },
+    {
+      id: 'radicals', num: '04', name: '黃背心／激進派', side: 'protest', weight: 1,
+      superego: '不信任體制內敷衍協商，必須製造震撼迫使巴黎菁英妥協。',
+      pressure: '行動一旦失控，極易成為媒體與政客轉移焦點的替罪羊。',
+      theory: '【替罪羊機制】暴力畫面讓結構性問題被簡化為單一歸因。'
+    },
+    {
+      id: 'government', num: '05', name: '馬克宏政府', side: 'state', weight: 1,
+      superego: '死守 2027 緊縮預算底線，絕不能在秩序上顯露軟弱。',
+      pressure: '過度強硬將引爆跨階層大匯流與輿論反彈。',
+      theory: '【道德盲視】預算表刪減 1,588 教職只是一行數字，卻化作無師教室。'
+    },
+    {
+      id: 'police', num: '06', name: '鎮暴軍警', side: 'state', weight: 1,
+      superego: '絕對服從國家命令、迅速恢復街頭秩序。',
+      pressure: '面對縱火與同袍受傷，極易滑向「過剩服從」。',
+      theory: '【代理人心態與去個人化】面罩與指令稀釋責任感，少年被簡化為威脅。'
+    }
+  ];
+
+  const MERGED_STATE_FACTION = {
+    id: 'state_merged', num: '05', name: '政府與鎮暴軍警', side: 'state', weight: 2,
+    superego: '守住 2027 緊縮預算底線，同時迅速恢復街頭秩序、絕不示弱。',
+    pressure: '過度強硬將引爆輿論反彈，且高壓局勢下極易滑向過剩服從。',
+    theory: '【過剩服從與惡的平庸性】照章守住預算與秩序，傷害在一般程序裡完成。'
+  };
+
+  const EFFECTS = {
+    protest: {
+      1: { concession: 2, legitimacy: 5, collapse: 0 },
+      2: { concession: 10, legitimacy: -5, collapse: 10 },
+      3: { concession: 15, legitimacy: -20, collapse: 25 },
+      4: { concession: 5, legitimacy: -35, collapse: 35 }
+    },
+    state: {
+      1: { concession: 0, legitimacy: -5, collapse: 0 },
+      2: { concession: 5, legitimacy: 0, collapse: 5 },
+      3: { concession: -5, legitimacy: 5, collapse: 20 },
+      4: { concession: -10, legitimacy: 15, collapse: 30 }
+    }
+  };
+
+  const ROUNDS = [
+    {
+      num: 1,
+      date: '8 月底 — 9 月底',
+      title: '封校浪潮與 9/29 全國大罷工',
+      ticker: [
+        '【8月底】馬約特省罷課蔓延至全法高中封校',
+        '【9/29】公部門全國大罷工，全法逾 150 場示威、百人被捕',
+        '【焦點】聖但尼市長：「暴力在某些情況下是可以被允許的。」'
+      ]
+    },
+    {
+      num: 2,
+      date: '10 月上半',
+      title: '少年重傷與拘留 7,950 人',
+      ticker: [
+        '【10/14】全國累計拘留 7,950 人，85.2% 為未成年人',
+        '【傷亡】朗斯 15 歲少年斷手、圖爾 16 歲少年右眼失明',
+        '【分歧】CGT 力挺前線，CFDT 主張溫和協商與切割暴力'
+      ]
+    },
+    {
+      num: 3,
+      date: '10 月 17 日',
+      title: '55 萬人上街、利摩日市政廳起火',
+      ticker: [
+        '【10/17】全法 55 萬人上街，利摩日歷史市政廳起火',
+        '【警方】單日發射 22,000 枚催淚彈；新世界樂團在煙霧中合奏 20 分鐘',
+        '【替罪羊】暴力畫面傳開後，各方政客搶著指認歸咎對象'
+      ]
+    }
+  ];
+
+  const PREP_TICKER = [
+    '【核心提問】暴力是否具有正當性？如果有的話會需要被規範嗎？如果沒有的話，在和平抗爭無效的情況之下，我們又該如何爭取自己的訴求呢？',
+    '【背景】法國教育支出占 GDP 6%，卻因居住隔離與資源不均引發全法抗爭'
+  ];
+
+  const ENDINGS = {
+    A: {
+      code: 'A', tag: '結局 A · 暴力螺旋',
+      headline: '巴黎陷入無盡宵禁：暴力螺旋吞噬訴求',
+      deck: '全法主要城市進入夜間宵禁，替罪羊言論四起，缺師資與薪資訴求被濃煙淹沒。',
+      lead: [
+        '連續三波衝突使街頭徹底失序，公眾同情度跌破臨界點，原本的教育與勞工訴求完全失焦。',
+        '政府順勢推動嚴厲收網法案；在政治喧囂背後，郊區教室裡依然沒有補齊老師。'
+      ],
+      psych: '<strong>吉拉爾《替罪羊》× 金巴多《路西法效應》</strong>：雙方在正義之名下彼此去人性化，最終由最缺乏聲音的邊緣群體承擔代價。'
+    },
+    B: {
+      code: 'B', tag: '結局 B · 歷史性妥協',
+      headline: '歷史性妥協：緊縮預算撤回，但裂痕猶存',
+      deck: '精準的經濟阻斷與高漲社會正當性迫使愛麗舍宮重啟談判，成功避開大規模流血。',
+      lead: [
+        '抗議陣營將壓力鎖定於經濟命脈而非街頭破壞，迫使政府在失去民意支撐前撤回刪減條款。',
+        '如同共和國廣場上的新世界樂團，群眾證明了另一種合奏可能——但深層結構裂痕仍待修補。'
+      ],
+      psych: '<strong>佛洛姆「積極自由」× 群體認同</strong>：透過共同訴求與節制協作形成強大施壓，而非滑向毀滅螺旋。'
+    },
+    C: {
+      code: 'C', tag: '結局 C · 無聲僵局',
+      headline: '無聲的僵局：教室裡依然沒有老師',
+      deck: '抗議方始終維持克制，政府寸步不讓，緊縮預算照常過關，問題原地踏步。',
+      lead: [
+        '和平請願贏得口頭讚許，卻未能撼動財政底線。動員逐漸散去，預算刪減依舊生效。',
+        '被壓抑的無力感在郊區校園持續發酵，成為下一場風暴的伏筆。'
+      ],
+      psych: '<strong>情境論 × 鮑曼「道德盲視」</strong>：體制反覆已讀不回，迫使被排除者追問——和平真的有用嗎？'
+    },
+    D: {
+      code: 'D', tag: '結局 D · 貼近真實歷史',
+      headline: '撕裂的共和國：流血換來的微薄讓步',
+      deck: '衝突擴大後政府僅微調低階薪資，同時推動「破壞者付費」與 691 號法案立法收網。',
+      lead: [
+        '最貼近 2026 真實歷史的結局：政府象徵性讓步、工會認定誠意不足，嚴法讓群體逐漸散去。',
+        '矛頭從教室轉向移民再轉向富豪，但「缺老師」的根本問題依然懸而未決。'
+      ],
+      psych: '<strong>鄂蘭「惡的平庸性」× 過剩服從</strong>：沒有人覺得自己在作惡，每個人都在執行自己的超我，卻共同走向撕裂。'
+    }
+  };
+
+  // -------------------- STATE --------------------
+
+  const state = {
+    mode: 6,
+    screen: 'broadcast',
+    round: 1,
+    concession: 0,
+    legitimacy: 85,
+    collapse: 10,
+    lastDelta: { concession: 0, legitimacy: 0, collapse: 0 },
+    choices: {},
+    issuedCards: new Set(),
+    history: [],
+    firstRedLine: null,
+    liveAlerts: [],
+    muted: false,
+    editMode: false,
+    boardBuiltForMode: null,
+    introTimer: { total: 90, remaining: 90, running: false, intervalId: null },
+    timer: { total: 60, remaining: 60, running: false, intervalId: null },
+    activeDossierId: null,
+    activeQrRoleId: null,
+    qrBaseUrl: ''
+  };
+
+  // -------------------- AUDIO --------------------
+
+  const AudioEngine = {
+    ctx: null,
+    ensureCtx() {
+      if (state.muted) return null;
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      return this.ctx;
+    },
+    playClick() {
+      const ctx = this.ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(540, now);
+      osc.frequency.exponentialRampToValueAtTime(260, now + 0.045);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    },
+    playTick() {
+      const ctx = this.ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(920, now);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    },
+    playTimeUp() {
+      const ctx = this.ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [587.33, 440].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now + i * 0.18);
+        gain.gain.setValueAtTime(0.14, now + i * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.35);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now + i * 0.18);
+        osc.stop(now + i * 0.18 + 0.36);
+      });
+    },
+    playBroadcastSting() {
+      const ctx = this.ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [330, 440, 659.25].forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + i * 0.065);
+        gain.gain.setValueAtTime(0.09, now + i * 0.065);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.26);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now + i * 0.065);
+        osc.stop(now + i * 0.065 + 0.28);
+      });
+    },
+    playAlarm() {
+      const ctx = this.ensureCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      for (let i = 0; i < 3; i++) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(540, now + i * 0.24);
+        osc.frequency.linearRampToValueAtTime(370, now + i * 0.24 + 0.18);
+        gain.gain.setValueAtTime(0.11, now + i * 0.24);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.24 + 0.2);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now + i * 0.24);
+        osc.stop(now + i * 0.24 + 0.21);
+      }
+    }
+  };
+
+  // -------------------- HELPERS --------------------
+
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, min = 0, max = 100) => Math.max(min, Math.min(max, Math.round(v)));
+  const formatSigned = (n) => (n > 0 ? `+${n}%` : n < 0 ? `${n}%` : '0%');
+  const formatClock = (sec) =>
+    `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+
+  function getActiveFactions() {
+    return state.mode === 5 ? [...FACTIONS_6.slice(0, 4), MERGED_STATE_FACTION] : FACTIONS_6;
+  }
+
+  // -------------------- DIRECT EDIT TEXT MODE (SCOPED CONTENTEDITABLE + FULL F12 SUPPORT) --------------------
+
+  const EDITABLE_SELECTOR = [
+    '.bfm-logo-main', '.bfm-main-headline', '.bfm-headline-sub', '.bfm-alerte-item',
+    '.bc-panel-title', '.bc-role-name', '.bc-role-side',
+    '.tl-badge', '.tl-time', '.tl-card strong',
+    '.wr-event-headline', '.event-date', '.round-chip',
+    '.hg-title', '.fc-name', '.level-btn',
+    '.hero-headline', '.np-headline', '.np-deck', '.np-lead-text', '.np-psych-box', '.np-quote-box'
+  ].join(', ');
+
+  function toggleEditMode() {
+    state.editMode = !state.editMode;
+    document.body.classList.toggle('edit-text-mode', state.editMode);
+
+    document.querySelectorAll(EDITABLE_SELECTOR).forEach((el) => {
+      if (state.editMode) {
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+      } else {
+        el.removeAttribute('contenteditable');
+      }
+    });
+
+    ['btnEditText', 'btnEditTextIntro'].forEach((id) => {
+      const btn = $(id);
+      if (!btn) return;
+      btn.classList.toggle('active-toggle', state.editMode);
+      btn.textContent = state.editMode ? '✓ 完成改字' : '✎ 改字';
+    });
+  }
+
+  // -------------------- INTRO 01:30 COUNTDOWN --------------------
+
+  function renderIntroTimer() {
+    const rem = state.introTimer.remaining;
+    $('introTimerDisplay').textContent = formatClock(rem);
+    $('introTimerBox').classList.toggle('urgent', rem <= 10 && rem > 0);
+    $('introLiveDot').classList.toggle('running', state.introTimer.running);
+    $('introTimerBtnIcon').textContent = state.introTimer.running ? '⏸' : '▶';
+    $('introTimerBtnLabel').textContent = state.introTimer.running ? '暫停' : '1:30';
+  }
+
+  function stopIntroTimer() {
+    if (state.introTimer.intervalId) {
+      clearInterval(state.introTimer.intervalId);
+      state.introTimer.intervalId = null;
+    }
+    state.introTimer.running = false;
+    renderIntroTimer();
+  }
+
+  function resetIntroTimer() {
+    stopIntroTimer();
+    state.introTimer.remaining = state.introTimer.total;
+    renderIntroTimer();
+  }
+
+  function toggleIntroTimer() {
+    if (state.introTimer.running) { stopIntroTimer(); return; }
+    if (state.introTimer.remaining <= 0) state.introTimer.remaining = state.introTimer.total;
+    state.introTimer.running = true;
+    renderIntroTimer();
+    state.introTimer.intervalId = setInterval(() => {
+      state.introTimer.remaining = Math.max(0, state.introTimer.remaining - 1);
+      renderIntroTimer();
+      if (state.introTimer.remaining <= 5 && state.introTimer.remaining > 0) AudioEngine.playTick();
+      else if (state.introTimer.remaining === 0) { AudioEngine.playTimeUp(); stopIntroTimer(); }
+    }, 1000);
+  }
+
+  // -------------------- QR CODE & BROADCAST ROLE GRID --------------------
+
+  function getDefaultBaseUrl() {
+    try {
+      const url = new URL(window.location.href);
+      const dir = url.pathname.replace(/[^/]*$/, '');
+      if (url.protocol === 'file:') return `file://${dir}`.replace(/\/$/, '');
+      return `${url.origin}${dir}`.replace(/\/$/, '');
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function getRoleUrl(roleId) {
+    const base = (state.qrBaseUrl || getDefaultBaseUrl()).replace(/\/$/, '');
+    return base ? `${base}/role.html?role=${roleId}` : `role.html?role=${roleId}`;
+  }
+
+  function renderBroadcastRoleGrid() {
+    const grid = $('broadcastRoleGrid');
+    if (!grid) return;
+
+    // Minimalist: ONLY QR code + side badge + bold Role Title
+    grid.innerHTML = FACTIONS_6.map((f) => {
+      const url = getRoleUrl(f.id);
+      const qrSvg = window.MiniQR ? window.MiniQR.toSVG(url, 2) : '';
+      const sideClass = f.side === 'state' ? 'state-side' : 'protest-side';
+      return `
+        <button class="bc-role-btn ${sideClass}" data-qr-role="${f.id}">
+          <div class="bc-qr-wrap">${qrSvg}</div>
+          <div class="bc-role-info">
+            <div class="bc-role-meta">
+              <span class="bc-role-num">#${f.num}</span>
+              <span class="bc-role-side">${f.side === 'state' ? '國家機器' : '抗議陣營'}</span>
+            </div>
+            <div class="bc-role-name">${f.name}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-qr-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.editMode) return;
+        AudioEngine.playClick();
+        openQrZoomModal(btn.dataset.qrRole);
+      });
+    });
+  }
+
+  function openQrZoomModal(roleId) {
+    const f = FACTIONS_6.find((x) => x.id === roleId);
+    if (!f) return;
+    state.activeQrRoleId = roleId;
+    const url = getRoleUrl(roleId);
+
+    $('qrZoomSide').textContent = f.side === 'state' ? '國家機器 · ÉTAT' : '抗議陣營 · MOUVEMENT';
+    $('qrZoomTitle').textContent = `${f.num}. ${f.name}`;
+    $('qrZoomUrl').textContent = url;
+    $('btnOpenRolePage').href = `role.html?role=${roleId}`;
+    $('qrZoomSvg').innerHTML = window.MiniQR ? window.MiniQR.toSVG(url, 3) : '';
+    $('modalQrZoom').hidden = false;
+  }
+
+  function openQrConfigModal() {
+    $('inputQrBaseUrl').value = state.qrBaseUrl;
+    $('qrPreviewSample').textContent = getRoleUrl('students');
+    $('modalQrConfig').hidden = false;
+  }
+
+  // -------------------- ATMOSPHERE, STEPPER & TICKER --------------------
+
+  function updateAtmosphere() {
+    const c = state.collapse;
+    let level = 'calm', label = '事態穩定';
+    if (c >= 70) { level = 'critical'; label = '全面失控警報'; }
+    else if (c >= 35) { level = 'alert'; label = '衝突升溫警戒'; }
+    document.body.dataset.tension = level;
+    document.body.dataset.screen = state.screen;
+    $('tensionLabel').textContent = label;
+  }
+
+  function updateStepper() {
+    document.querySelectorAll('.step-pill').forEach((pill) => {
+      const step = pill.dataset.step;
+      pill.classList.remove('active', 'done');
+      if (state.screen === 'prep' && step === 'prep') pill.classList.add('active');
+      else if (state.screen === 'warroom') {
+        if (step === 'prep') pill.classList.add('done');
+        else if (Number(step) === state.round) pill.classList.add('active');
+        else if (Number(step) < state.round) pill.classList.add('done');
+      } else if (state.screen === 'finale') {
+        if (step === 'finale') pill.classList.add('active');
+        else pill.classList.add('done');
+      }
+    });
+  }
+
+  function updateTicker() {
+    let items = [];
+    if (state.screen === 'prep') items = PREP_TICKER;
+    else if (state.screen === 'warroom') items = [...state.liveAlerts, ...ROUNDS[state.round - 1].ticker];
+    else if (state.screen === 'finale') items = [`【頭版】${evaluateEnding().headline}`, ...state.liveAlerts];
+
+    const track = $('tickerTrack');
+    if (!track || items.length === 0) return;
+    track.innerHTML = items
+      .map((t) => `<span class="ticker-item ${t.startsWith('【緊急】') || t.startsWith('【頭版】') ? 'flash-alert' : ''}">${t}</span>`)
+      .join('');
+  }
+
+  function showScreen(name) {
+    state.screen = name;
+    const isBroadcast = name === 'broadcast';
+    $('screenBroadcast').classList.toggle('active', isBroadcast);
+    $('studioShell').classList.toggle('active', !isBroadcast);
+
+    if (!isBroadcast) {
+      stopIntroTimer();
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      if (name === 'prep') $('screenPrep').classList.add('active');
+      if (name === 'warroom') $('screenWarroom').classList.add('active');
+      if (name === 'finale') $('screenFinale').classList.add('active');
+    } else {
+      stopTimer();
+    }
+
+    updateAtmosphere();
+    updateStepper();
+    updateTicker();
+  }
+
+  // -------------------- PREP SCREEN --------------------
+
+  function renderPrepDossiers() {
+    const grid = $('prepFactionGrid');
+    const factions = getActiveFactions();
+    grid.innerHTML = factions.map((f) => {
+      const issued = state.issuedCards.has(f.id);
+      const sideClass = f.side === 'state' ? 'state-side' : 'protest-side';
+      const spanClass = state.mode === 5 && f.id === 'state_merged' ? 'merged-note' : '';
+      return `
+        <button class="dossier-card ${sideClass} ${spanClass}" data-dossier="${f.id}">
+          <div class="dossier-card-top">
+            <span class="dossier-num">#${f.num}</span>
+            <span class="dossier-side-pill">${f.side === 'state' ? '國家機器' : '抗議陣營'}</span>
+          </div>
+          <div class="dossier-title">${f.name}</div>
+          ${issued ? '<span class="issued-stamp">已領取 ✓</span>' : ''}
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-dossier]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.editMode) return;
+        AudioEngine.playClick();
+        openDossierModal(btn.dataset.dossier);
+      });
+    });
+
+    $('printSheet').innerHTML = factions.map((f) => `
+      <div class="print-card">
+        <h3>#${f.num} ${f.name}</h3>
+        <p><strong>★ 秘密超我：</strong>${f.superego}</p>
+        <p><strong>⚠ 情境壓力：</strong>${f.pressure}</p>
+        <p>${f.theory}</p>
+      </div>
+    `).join('');
+  }
+
+  function openDossierModal(factionId) {
+    const f = getActiveFactions().find((x) => x.id === factionId) || FACTIONS_6.find((x) => x.id === factionId);
+    if (!f) return;
+    state.activeDossierId = factionId;
+    $('dossierSideTag').textContent = f.side === 'state' ? '國家機器' : '抗議陣營';
+    $('dossierName').textContent = `${f.num}. ${f.name}`;
+    $('dossierSuperego').textContent = f.superego;
+    $('dossierPressure').textContent = f.pressure;
+    $('dossierTheory').textContent = f.theory;
+    $('modalDossier').hidden = false;
+  }
+
+  // -------------------- WAR ROOM (HERO GAUGES + F12-SAFE LEVEL N DECK) --------------------
+
+  function renderWarRoom(updateRoundHeader = true) {
+    if (updateRoundHeader) {
+      const roundObj = ROUNDS[state.round - 1];
+      $('roundChip').textContent = `ROUND ${roundObj.num} / 3`;
+      $('eventDate').textContent = roundObj.date;
+      $('eventTitle').textContent = roundObj.title;
+    }
+
+    renderGauges();
+    ensureFactionBoardBuilt();
+    syncFactionBoardState();
+    updateRedLineTracker();
+    updateResolveButton();
+    updateAtmosphere();
+    updateStepper();
+    updateTicker();
+  }
+
+  function setArc(elId, pct) {
+    const el = $(elId);
+    if (!el) return;
+    const offset = ARC_LEN * (1 - clamp(pct) / 100);
+    el.style.strokeDasharray = ARC_LEN.toFixed(2);
+    el.style.strokeDashoffset = offset.toFixed(2);
+  }
+
+  function renderGauges() {
+    $('valConcession').textContent = state.concession;
+    $('barConcession').style.width = `${state.concession}%`;
+    setArc('arcConcession', state.concession);
+
+    $('valLegitimacy').textContent = state.legitimacy;
+    $('barLegitimacy').style.width = `${state.legitimacy}%`;
+    setArc('arcLegitimacy', state.legitimacy);
+
+    $('valCollapse').textContent = state.collapse;
+    $('barCollapse').style.width = `${state.collapse}%`;
+    setArc('arcCollapse', state.collapse);
+
+    const setDelta = (elId, val, invert = false) => {
+      const el = $(elId);
+      if (state.history.length === 0 || val === 0) {
+        el.textContent = '';
+        el.className = 'hg-delta';
+        return;
+      }
+      el.textContent = formatSigned(val);
+      const isGood = invert ? val < 0 : val > 0;
+      el.className = `hg-delta ${isGood ? 'pos' : 'neg'}`;
+    };
+
+    setDelta('deltaConcession', state.lastDelta.concession, false);
+    setDelta('deltaLegitimacy', state.lastDelta.legitimacy, false);
+    setDelta('deltaCollapse', state.lastDelta.collapse, true);
+
+    // Trend chips under each linear meter
+    const renderTrend = (elId, key, startVal) => {
+      const chips = [`<span class="trend-chip">R0 ${startVal}%</span>`];
+      state.history.forEach((h) => {
+        chips.push(`→ <span class="trend-chip">R${h.round} ${h.after[key]}%</span>`);
+      });
+      $(elId).innerHTML = chips.join(' ');
+    };
+
+    renderTrend('trendConcession', 'concession', 0);
+    renderTrend('trendLegitimacy', 'legitimacy', 85);
+    renderTrend('trendCollapse', 'collapse', 10);
+  }
+
+  // Build faction cards DOM ONCE per mode so F12 text edits are never overwritten!
+  function ensureFactionBoardBuilt() {
+    if (state.boardBuiltForMode === state.mode) return;
+    state.boardBuiltForMode = state.mode;
+
+    const grid = $('warroomFactionGrid');
+    const factions = getActiveFactions();
+
+    grid.innerHTML = factions.map((f) => {
+      const sideClass = f.side === 'state' ? 'state-side' : 'protest-side';
+      const spanClass = state.mode === 5 && f.id === 'state_merged' ? 'merged-span' : '';
+      return `
+        <div class="faction-card ${sideClass} ${spanClass}" data-card-faction="${f.id}">
+          <div class="fc-head">
+            <div class="fc-title-group">
+              <span class="fc-idx">#${f.num}</span>
+              <span class="fc-name">${f.name}</span>
+              ${f.weight > 1 ? '<span class="fc-weight-tag">×2</span>' : ''}
+            </div>
+            <span class="fc-status" data-status-faction="${f.id}">待選</span>
+          </div>
+          <div class="level-btn-row">
+            <button class="level-btn" data-faction="${f.id}" data-lv="1">Level 1</button>
+            <button class="level-btn" data-faction="${f.id}" data-lv="2">Level 2</button>
+            <button class="level-btn" data-faction="${f.id}" data-lv="3">Level 3</button>
+            <button class="level-btn" data-faction="${f.id}" data-lv="4">Level 4</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.level-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.editMode) return;
+        const fId = btn.dataset.faction;
+        const lv = Number(btn.dataset.lv);
+        state.choices[fId] = lv;
+        AudioEngine.playClick();
+        syncFactionBoardState();
+        updateResolveButton();
+      });
+    });
+  }
+
+  // Non-destructive class/status sync (preserves all F12 text edits!)
+  function syncFactionBoardState() {
+    const factions = getActiveFactions();
+    factions.forEach((f) => {
+      const chosenLv = state.choices[f.id] || null;
+      const card = document.querySelector(`[data-card-faction="${f.id}"]`);
+      if (!card) return;
+
+      card.classList.toggle('selected', Boolean(chosenLv));
+      card.classList.toggle('crossed-redline', chosenLv >= 3);
+
+      const statusEl = card.querySelector(`[data-status-faction="${f.id}"]`);
+      if (statusEl) {
+        statusEl.textContent = chosenLv ? `Level ${chosenLv}` : '待選';
+        statusEl.className = `fc-status ${chosenLv ? 'ready-lv' + chosenLv : ''}`;
+      }
+
+      card.querySelectorAll('.level-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.lv) === chosenLv);
+      });
+    });
+
+    $('btnUndoRound').disabled = state.history.length === 0;
+  }
+
+  function updateResolveButton() {
+    const factions = getActiveFactions();
+    const count = factions.filter((f) => Boolean(state.choices[f.id])).length;
+    const total = factions.length;
+
+    $('selectionProgress').innerHTML = `已選 <strong>${count} / ${total}</strong>`;
+    const btn = $('btnResolveRound');
+    if (count === total) {
+      btn.disabled = false;
+      $('resolveBtnText').textContent = state.round === 3 ? '結算並印製頭版' : `結算第 ${state.round} 回合`;
+    } else {
+      btn.disabled = true;
+      $('resolveBtnText').textContent = `尚缺 ${total - count} 位`;
+    }
+  }
+
+  function updateRedLineTracker() {
+    const tracker = $('redlineTracker');
+    const text = $('redlineTrackerText');
+    if (!state.firstRedLine) {
+      tracker.classList.remove('crossed');
+      text.textContent = '尚未跨過紅線';
+    } else {
+      tracker.classList.add('crossed');
+      text.textContent = `R${state.firstRedLine.round} 首跨紅線：${state.firstRedLine.names.join('、')}`;
+    }
+  }
+
+  // -------------------- WAR ROOM TIMER --------------------
+
+  function renderTimer() {
+    const rem = state.timer.remaining;
+    const disp = $('timerDisplay');
+    const bar = $('timerBar');
+    disp.textContent = formatClock(rem);
+    bar.style.width = `${(rem / state.timer.total) * 100}%`;
+    const urgent = rem <= 10 && rem > 0;
+    disp.classList.toggle('urgent', urgent);
+    bar.classList.toggle('urgent', urgent);
+    $('btnTimerToggle').textContent = state.timer.running ? '暫停' : '開始';
+    $('btnTimerPreset').textContent = `${state.timer.total}s`;
+  }
+
+  function stopTimer() {
+    if (state.timer.intervalId) { clearInterval(state.timer.intervalId); state.timer.intervalId = null; }
+    state.timer.running = false;
+    renderTimer();
+  }
+
+  function resetTimer() {
+    stopTimer();
+    state.timer.remaining = state.timer.total;
+    renderTimer();
+  }
+
+  function toggleTimer() {
+    if (state.timer.running) { stopTimer(); return; }
+    if (state.timer.remaining <= 0) state.timer.remaining = state.timer.total;
+    state.timer.running = true;
+    renderTimer();
+    state.timer.intervalId = setInterval(() => {
+      state.timer.remaining = Math.max(0, state.timer.remaining - 1);
+      renderTimer();
+      if (state.timer.remaining <= 5 && state.timer.remaining > 0) AudioEngine.playTick();
+      else if (state.timer.remaining === 0) { AudioEngine.playTimeUp(); stopTimer(); }
+    }, 1000);
+  }
+
+  // -------------------- RESOLUTION & TRIGGERS --------------------
+
+  function resolveCurrentRound() {
+    stopTimer();
+    const factions = getActiveFactions();
+    const before = { concession: state.concession, legitimacy: state.legitimacy, collapse: state.collapse };
+    let dC = 0, dL = 0, dX = 0;
+    const breakdown = [];
+    const crossers = [];
+
+    factions.forEach((f) => {
+      const lv = state.choices[f.id];
+      const eff = EFFECTS[f.side][lv];
+      const w = f.weight;
+      const c = eff.concession * w, l = eff.legitimacy * w, x = eff.collapse * w;
+      dC += c; dL += l; dX += x;
+      if (lv >= 3) crossers.push(f.name);
+      breakdown.push({ id: f.id, name: f.name, lv, weight: w, c, l, x });
+    });
+
+    const triggers = [];
+    const protestAllLv1 = ['students', 'cfdt', 'cgt', 'radicals'].every((id) => state.choices[id] === 1);
+    const govChoice = state.mode === 5 ? state.choices.state_merged : state.choices.government;
+
+    if (state.round === 1 && protestAllLv1 && govChoice === 1) {
+      triggers.push({
+        type: 'info',
+        title: '【和平無效警告】政府已讀不回',
+        desc: '政府已讀不回，讓步進度停滯，校園與基層憤怒值上升。'
+      });
+      state.liveAlerts.unshift('【緊急】和平無效：政府已讀不回，讓步進度停滯');
+    }
+
+    if (state.choices.cfdt === 1 && (state.choices.radicals >= 3 || state.choices.students >= 3)) {
+      dL -= 10;
+      triggers.push({
+        type: 'warn',
+        title: '【路線分裂事件】工會路線分歧（正當性 -10%）',
+        desc: 'CFDT 選擇和平切割，但激進派／學生跨過破壞紅線。'
+      });
+      state.liveAlerts.unshift('【緊急】工會路線分歧！社會正當性額外 -10%');
+    }
+
+    const after = {
+      concession: clamp(before.concession + dC),
+      legitimacy: clamp(before.legitimacy + dL),
+      collapse: clamp(before.collapse + dX)
+    };
+
+    const policeChoice = state.mode === 5 ? state.choices.state_merged : state.choices.police;
+    let excessObedience = false;
+    if (after.collapse >= 60 && policeChoice >= 3) {
+      excessObedience = true;
+      triggers.push({
+        type: 'critical',
+        title: '【過剩服從警報】現場進入高壓失控狀態',
+        desc: '秩序崩潰值 ≥ 60% 且軍警高強度鎮壓，執法滑向過剩服從。'
+      });
+      state.liveAlerts.unshift('【緊急】過剩服從警報！現場進入高壓失控狀態');
+    }
+
+    const prevFirstRedLine = state.firstRedLine;
+    if (!state.firstRedLine && crossers.length > 0) {
+      state.firstRedLine = { round: state.round, names: crossers };
+    }
+
+    const snapshot = {
+      round: state.round,
+      choices: { ...state.choices },
+      before,
+      after,
+      actualDelta: {
+        concession: after.concession - before.concession,
+        legitimacy: after.legitimacy - before.legitimacy,
+        collapse: after.collapse - before.collapse
+      },
+      breakdown,
+      triggers,
+      prevFirstRedLine,
+      prevAlertsCount: state.liveAlerts.length - triggers.length
+    };
+
+    state.history.push(snapshot);
+    state.concession = after.concession;
+    state.legitimacy = after.legitimacy;
+    state.collapse = after.collapse;
+    state.lastDelta = snapshot.actualDelta;
+
+    renderGauges();
+    updateAtmosphere();
+    updateRedLineTracker();
+    updateTicker();
+
+    if (excessObedience) {
+      const el = $('obedienceFlash');
+      el.classList.remove('active');
+      void el.offsetWidth;
+      el.classList.add('active');
+      AudioEngine.playAlarm();
+    } else {
+      AudioEngine.playBroadcastSting();
+    }
+
+    openResolutionModal(snapshot);
+  }
+
+  function openResolutionModal(snap) {
+    $('resRoundTag').textContent = `ROUND ${snap.round} 結算`;
+    $('resHeadline').textContent = ROUNDS[snap.round - 1].title;
+
+    $('resTriggers').innerHTML = snap.triggers
+      .map((t) => `<div class="trigger-alert ${t.type}"><strong>${t.title}</strong><p>${t.desc}</p></div>`)
+      .join('');
+
+    $('resDeltas').innerHTML = `
+      <div class="res-delta-box">
+        <span>政府讓步度</span><strong>${snap.after.concession}%</strong>
+        <small style="color:${snap.actualDelta.concession >= 0 ? 'var(--emerald)' : 'var(--bfm-red)'}">${formatSigned(snap.actualDelta.concession)}</small>
+      </div>
+      <div class="res-delta-box">
+        <span>社會正當性</span><strong>${snap.after.legitimacy}%</strong>
+        <small style="color:${snap.actualDelta.legitimacy >= 0 ? 'var(--emerald)' : 'var(--bfm-red)'}">${formatSigned(snap.actualDelta.legitimacy)}</small>
+      </div>
+      <div class="res-delta-box">
+        <span>秩序崩潰值</span><strong>${snap.after.collapse}%</strong>
+        <small style="color:${snap.actualDelta.collapse > 0 ? 'var(--bfm-red)' : 'var(--emerald)'}">${formatSigned(snap.actualDelta.collapse)}</small>
+      </div>
+    `;
+
+    $('resBreakdown').innerHTML = snap.breakdown
+      .map((b) => `
+        <div class="res-row">
+          <div><strong>${b.name}</strong> · Level ${b.lv}</div>
+          <div class="res-row-nums">讓 ${formatSigned(b.c)} / 正 ${formatSigned(b.l)} / 崩 ${formatSigned(b.x)}</div>
+        </div>
+      `)
+      .join('');
+
+    $('btnProceedNext').textContent = snap.round === 3 ? '印製 11 月特別頭版 →' : `進入第 ${snap.round + 1} 回合 →`;
+    $('modalResolution').hidden = false;
+  }
+
+  function proceedAfterResolution() {
+    $('modalResolution').hidden = true;
+    AudioEngine.playClick();
+    if (state.round < 3) {
+      state.round += 1;
+      state.choices = {};
+      resetTimer();
+      renderWarRoom(true);
+    } else {
+      renderFinale();
+      showScreen('finale');
+      AudioEngine.playBroadcastSting();
+    }
+  }
+
+  function undoLastRound(fromModal = false) {
+    if (state.history.length === 0) return;
+    if (fromModal) $('modalResolution').hidden = true;
+
+    const last = state.history.pop();
+    state.round = last.round;
+    state.concession = last.before.concession;
+    state.legitimacy = last.before.legitimacy;
+    state.collapse = last.before.collapse;
+    state.choices = { ...last.choices };
+    state.firstRedLine = last.prevFirstRedLine;
+
+    if (state.liveAlerts.length > last.prevAlertsCount) {
+      state.liveAlerts.splice(0, state.liveAlerts.length - last.prevAlertsCount);
+    }
+    state.lastDelta = state.history.length > 0
+      ? state.history[state.history.length - 1].actualDelta
+      : { concession: 0, legitimacy: 0, collapse: 0 };
+
+    AudioEngine.playClick();
+    if (state.screen !== 'warroom') showScreen('warroom');
+    renderWarRoom(true);
+  }
+
+  // -------------------- FINALE & SUPEREGO --------------------
+
+  function evaluateEnding() {
+    const { concession, legitimacy, collapse } = state;
+    if (collapse >= 75 && legitimacy < 40) return ENDINGS.A;
+    if (concession >= 60 && legitimacy >= 50) return ENDINGS.B;
+    if (concession < 40 && collapse < 50) return ENDINGS.C;
+    return ENDINGS.D;
+  }
+
+  function renderFinale() {
+    const ending = evaluateEnding();
+    $('npEndingTag').textContent = ending.tag;
+    $('npEndingTag').className = `np-ending-tag ending-${ending.code}`;
+    $('npHeadline').textContent = ending.headline;
+    $('npDeck').textContent = ending.deck;
+    $('npLeadText').innerHTML = ending.lead.map((p) => `<p>${p}</p>`).join('');
+    $('npPsychText').innerHTML = `<p>${ending.psych}</p>`;
+
+    $('npRedlineCallout').innerHTML = state.firstRedLine
+      ? `<span>⚑ 首跨紅線（R${state.firstRedLine.round}）：<strong>${state.firstRedLine.names.join('、')}</strong></span>`
+      : `<span>⚑ 本場三回合<strong>沒有任何陣營跨過 Level 3 紅線</strong></span>`;
+
+    $('finalConcession').textContent = `${state.concession}%`;
+    $('finalLegitimacy').textContent = `${state.legitimacy}%`;
+    $('finalCollapse').textContent = `${state.collapse}%`;
+
+    $('npTimelineList').innerHTML = state.history
+      .map((h) => `<div class="np-tl-item"><strong>R${h.round}</strong> 讓 ${h.after.concession}% · 正 ${h.after.legitimacy}% · 崩 ${h.after.collapse}%</div>`)
+      .join('');
+  }
+
+  function openSuperegoReveal() {
+    const factions = getActiveFactions();
+    $('superegoGrid').innerHTML = factions.map((f) => {
+      const sideClass = f.side === 'state' ? 'state-side' : 'protest-side';
+      const trail = state.history
+        .map((h) => `<span class="trail-chip lv${h.choices[f.id]}">R${h.round}: Level ${h.choices[f.id]}</span>`)
+        .join('');
+      const isFirst = state.firstRedLine && state.firstRedLine.names.includes(f.name);
+      return `
+        <article class="se-card ${sideClass}">
+          <div class="se-head">
+            <h4>${f.num}. ${f.name}</h4>
+            ${isFirst ? '<span class="se-badge">首跨紅線</span>' : ''}
+          </div>
+          <div class="se-goal">★ ${f.superego}</div>
+          <div class="se-pressure">⚠ ${f.pressure}</div>
+          <div class="se-trail">${trail}</div>
+        </article>
+      `;
+    }).join('');
+    AudioEngine.playBroadcastSting();
+    $('modalSuperego').hidden = false;
+  }
+
+  // -------------------- MODE SWITCH & RESET --------------------
+
+  function setPlayerMode(mode) {
+    if (state.mode === mode) return;
+    state.mode = mode;
+    state.choices = {};
+    state.boardBuiltForMode = null;
+    $('btnModeToggle').textContent = mode === 6 ? '6人局' : '5人局';
+    document.querySelectorAll('.mode-btn').forEach((b) =>
+      b.classList.toggle('active', Number(b.dataset.mode) === mode)
+    );
+    renderPrepDossiers();
+    if (state.screen === 'warroom') renderWarRoom(false);
+  }
+
+  function resetGame(confirmFirst = true) {
+    if (confirmFirst && state.screen !== 'prep' && state.screen !== 'broadcast') {
+      if (!window.confirm('確定要重置整場遊戲嗎？')) return;
+    }
+    stopTimer();
+    stopIntroTimer();
+    state.round = 1;
+    state.concession = 0;
+    state.legitimacy = 85;
+    state.collapse = 10;
+    state.lastDelta = { concession: 0, legitimacy: 0, collapse: 0 };
+    state.choices = {};
+    state.history = [];
+    state.firstRedLine = null;
+    state.liveAlerts = [];
+    state.timer.remaining = state.timer.total;
+    state.introTimer.remaining = state.introTimer.total;
+    renderTimer();
+    renderIntroTimer();
+    renderPrepDossiers();
+    showScreen('warroom');
+    renderWarRoom(true);
+  }
+
+  function toggleMute() {
+    state.muted = !state.muted;
+    $('btnMute').setAttribute('aria-pressed', String(state.muted));
+    $('muteIcon').textContent = state.muted ? '🔇' : '♪';
+    $('btnMute').classList.toggle('active-toggle', state.muted);
+    $('introMuteIcon').textContent = state.muted ? '🔇' : '♪';
+  }
+
+  // -------------------- EVENTS --------------------
+
+  function bindEvents() {
+    // Opening Broadcast controls
+    $('introTimerBox').addEventListener('click', () => { if (!state.editMode) { AudioEngine.playClick(); toggleIntroTimer(); } });
+    $('btnIntroTimerToggle').addEventListener('click', () => { AudioEngine.playClick(); toggleIntroTimer(); });
+    $('btnIntroTimerReset').addEventListener('click', () => { AudioEngine.playClick(); resetIntroTimer(); });
+    $('btnIntroMute').addEventListener('click', toggleMute);
+    $('btnEditTextIntro').addEventListener('click', toggleEditMode);
+    $('btnEditText').addEventListener('click', toggleEditMode);
+
+    $('btnQrConfig').addEventListener('click', () => { AudioEngine.playClick(); openQrConfigModal(); });
+    $('inputQrBaseUrl').addEventListener('input', (e) => {
+      const val = e.target.value.trim().replace(/\/$/, '');
+      $('qrPreviewSample').textContent = `${val || getDefaultBaseUrl()}/role.html?role=students`;
+    });
+    $('btnQrUrlSave').addEventListener('click', () => {
+      state.qrBaseUrl = $('inputQrBaseUrl').value.trim().replace(/\/$/, '');
+      try { localStorage.setItem('oct2026_qr_base', state.qrBaseUrl); } catch (e) {}
+      renderBroadcastRoleGrid();
+      $('modalQrConfig').hidden = true;
+      AudioEngine.playBroadcastSting();
+    });
+    $('btnQrUrlReset').addEventListener('click', () => {
+      state.qrBaseUrl = '';
+      $('inputQrBaseUrl').value = '';
+      try { localStorage.removeItem('oct2026_qr_base'); } catch (e) {}
+      $('qrPreviewSample').textContent = getRoleUrl('students');
+      renderBroadcastRoleGrid();
+    });
+    $('btnQrOpenDossier').addEventListener('click', () => {
+      const id = state.activeQrRoleId;
+      $('modalQrZoom').hidden = true;
+      if (id) openDossierModal(id);
+    });
+
+    // Direct entry into War Room from Opening Screen
+    const enterWarRoom = (roundNum = 1) => {
+      AudioEngine.playBroadcastSting();
+      state.round = roundNum;
+      resetTimer();
+      showScreen('warroom');
+      renderWarRoom(true);
+    };
+
+    $('btnEnterStudio').addEventListener('click', () => enterWarRoom(state.round));
+    $('btnTimelineStart').addEventListener('click', () => enterWarRoom(1));
+    $('btnBackBroadcast').addEventListener('click', () => { AudioEngine.playClick(); showScreen('broadcast'); });
+
+    document.querySelectorAll('#broadcastTimeline .bc-tl-node').forEach((node) => {
+      node.addEventListener('click', () => {
+        if (state.editMode) return;
+        const j = node.dataset.jump;
+        if (j === 'r1') enterWarRoom(1);
+        else if (j === 'r2') enterWarRoom(2);
+        else if (j === 'r3') enterWarRoom(3);
+        else if (j === 'finale') { renderFinale(); showScreen('finale'); }
+      });
+    });
+
+    // Top stepper navigation
+    document.querySelectorAll('.step-pill[data-nav]').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        if (state.editMode) return;
+        const nav = pill.dataset.nav;
+        AudioEngine.playClick();
+        if (nav === 'prep') showScreen('prep');
+        else if (nav === 'finale') { renderFinale(); showScreen('finale'); }
+        else { state.round = Number(nav); showScreen('warroom'); renderWarRoom(true); }
+      });
+    });
+
+    // Mode toggles
+    $('btnModeToggle').addEventListener('click', () => { AudioEngine.playClick(); setPlayerMode(state.mode === 6 ? 5 : 6); });
+    document.querySelectorAll('.mode-btn').forEach((b) =>
+      b.addEventListener('click', () => { AudioEngine.playClick(); setPlayerMode(Number(b.dataset.mode)); })
+    );
+
+    $('btnStartGame').addEventListener('click', () => enterWarRoom(1));
+    $('btnPrintCards').addEventListener('click', () => window.print());
+    $('btnMarkIssued').addEventListener('click', () => {
+      if (state.activeDossierId) state.issuedCards.add(state.activeDossierId);
+      $('modalDossier').hidden = true;
+      renderPrepDossiers();
+    });
+
+    // War Room controls
+    $('btnTimerToggle').addEventListener('click', () => { AudioEngine.playClick(); toggleTimer(); });
+    $('btnTimerReset').addEventListener('click', () => { AudioEngine.playClick(); resetTimer(); });
+    $('btnTimerSkip').addEventListener('click', () => { AudioEngine.playClick(); stopTimer(); state.timer.remaining = 0; renderTimer(); });
+    $('btnTimerPreset').addEventListener('click', () => { AudioEngine.playClick(); state.timer.total = state.timer.total === 60 ? 90 : 60; resetTimer(); });
+
+    $('btnClearChoices').addEventListener('click', () => {
+      state.choices = {};
+      AudioEngine.playClick();
+      syncFactionBoardState();
+      updateResolveButton();
+    });
+    $('btnUndoRound').addEventListener('click', () => undoLastRound(false));
+    $('btnResolveRound').addEventListener('click', resolveCurrentRound);
+    $('btnUndoFromModal').addEventListener('click', () => undoLastRound(true));
+    $('btnProceedNext').addEventListener('click', proceedAfterResolution);
+
+    $('btnRevealSuperego').addEventListener('click', openSuperegoReveal);
+    $('btnBackToR3').addEventListener('click', () => { showScreen('warroom'); renderWarRoom(false); });
+    $('btnPlayAgain').addEventListener('click', () => resetGame(false));
+
+    $('btnRules').addEventListener('click', () => { AudioEngine.playClick(); $('modalRules').hidden = false; });
+    $('btnMute').addEventListener('click', toggleMute);
+    $('btnResetGame').addEventListener('click', () => resetGame(true));
+
+    document.querySelectorAll('[data-close]').forEach((b) =>
+      b.addEventListener('click', () => { $(b.dataset.close).hidden = true; })
+    );
+    document.querySelectorAll('.modal-backdrop').forEach((bd) =>
+      bd.addEventListener('click', (e) => { if (e.target === bd && bd.id !== 'modalResolution') bd.hidden = true; })
+    );
+
+    document.addEventListener('keydown', (e) => {
+      if (state.editMode || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'Escape') {
+        ['modalDossier', 'modalRules', 'modalSuperego', 'modalQrZoom', 'modalQrConfig'].forEach((id) => { $(id).hidden = true; });
+      } else if (e.code === 'Space') {
+        const modalOpen = !['modalDossier', 'modalResolution', 'modalRules', 'modalSuperego', 'modalQrZoom', 'modalQrConfig'].every((id) => $(id).hidden);
+        if (!modalOpen) {
+          if (state.screen === 'broadcast') { e.preventDefault(); toggleIntroTimer(); }
+          else if (state.screen === 'warroom') { e.preventDefault(); toggleTimer(); }
+        }
+      } else if (e.key.toLowerCase() === 'm') {
+        toggleMute();
+      }
+    });
+  }
+
+  function init() {
+    try { state.qrBaseUrl = localStorage.getItem('oct2026_qr_base') || ''; } catch (e) {}
+    bindEvents();
+    renderBroadcastRoleGrid();
+    renderPrepDossiers();
+    renderIntroTimer();
+    renderTimer();
+    showScreen('broadcast');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

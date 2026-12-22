@@ -172,8 +172,12 @@
     timer: { total: 60, remaining: 60, running: false, intervalId: null },
     activeDossierId: null,
     activeQrRoleId: null,
-    qrBaseUrl: ''
+    qrBaseUrl: '',
+    roomCode: '',
+    syncedRoles: new Set()
   };
+
+  let syncBus = null;
 
   // -------------------- AUDIO --------------------
 
@@ -366,7 +370,86 @@
 
   function getRoleUrl(roleId) {
     const base = (state.qrBaseUrl || getDefaultBaseUrl()).replace(/\/$/, '');
-    return base ? `${base}/role.html?role=${roleId}` : `role.html?role=${roleId}`;
+    const qs = `role=${roleId}&room=${encodeURIComponent(state.roomCode)}`;
+    return base ? `${base}/role.html?${qs}` : `role.html?${qs}`;
+  }
+
+  function initRoomCode() {
+    try {
+      let code = sessionStorage.getItem('oct2026_room');
+      if (!code) {
+        code = 'r' + Math.random().toString(36).slice(2, 8);
+        sessionStorage.setItem('oct2026_room', code);
+      }
+      state.roomCode = code;
+    } catch (e) {
+      state.roomCode = 'r' + Math.random().toString(36).slice(2, 8);
+    }
+  }
+
+  function broadcastRoomState(resetChoices = false) {
+    if (!syncBus) return;
+    let phase = 'lobby';
+    if (state.screen === 'warroom') phase = 'round';
+    else if (state.screen === 'finale') phase = 'finale';
+
+    syncBus.publish('state', {
+      phase,
+      round: state.round,
+      resetChoices: Boolean(resetChoices),
+      ts: Date.now()
+    }, true);
+  }
+
+  function initSyncBus() {
+    if (!window.SyncBus) return;
+
+    const updateStatusUI = (status) => {
+      const live = status === 'connected';
+      const label = live ? '手機同步' : '連線中';
+      ['syncStatusIntro', 'syncStatusStudio'].forEach((id) => {
+        const el = $(id);
+        if (el) el.classList.toggle('live', live);
+      });
+      if ($('syncStatusIntroText')) $('syncStatusIntroText').textContent = label;
+      if ($('syncStatusStudioText')) $('syncStatusStudioText').textContent = label;
+    };
+
+    syncBus = window.SyncBus.create(
+      state.roomCode,
+      (status) => {
+        updateStatusUI(status);
+        if (status === 'connected') {
+          broadcastRoomState(false);
+        }
+      },
+      (topic, data) => {
+        if (!topic.startsWith('pick/') || !data || typeof data !== 'object') return;
+        const lv = Number(data.lv);
+        const pickRound = Number(data.round || state.round);
+        if (lv < 1 || lv > 4) return;
+        if (pickRound !== state.round) return;
+
+        let targetId = data.role;
+        if (state.mode === 5 && (targetId === 'government' || targetId === 'police')) {
+          targetId = 'state_merged';
+        }
+        const valid = getActiveFactions().some((f) => f.id === targetId);
+        if (!valid) return;
+
+        state.choices[targetId] = lv;
+        state.syncedRoles.add(targetId);
+        AudioEngine.playClick();
+
+        if (state.screen === 'warroom') {
+          ensureFactionBoardBuilt();
+          syncFactionBoardState();
+          updateResolveButton();
+        }
+      }
+    );
+
+    syncBus.subscribe('pick/+');
   }
 
   function renderBroadcastRoleGrid() {
@@ -410,7 +493,7 @@
     $('qrZoomSide').textContent = f.side === 'state' ? '國家機器 · ÉTAT' : '抗議陣營 · MOUVEMENT';
     $('qrZoomTitle').textContent = `${f.num}. ${f.name}`;
     $('qrZoomUrl').textContent = url;
-    $('btnOpenRolePage').href = `role.html?role=${roleId}`;
+    $('btnOpenRolePage').href = `role.html?role=${roleId}&room=${encodeURIComponent(state.roomCode)}`;
     $('qrZoomSvg').innerHTML = window.MiniQR ? window.MiniQR.toSVG(url, 3) : '';
     $('modalQrZoom').hidden = false;
   }
@@ -481,6 +564,7 @@
     updateAtmosphere();
     updateStepper();
     updateTicker();
+    broadcastRoomState(false);
   }
 
   // -------------------- PREP SCREEN --------------------
@@ -552,6 +636,7 @@
     updateAtmosphere();
     updateStepper();
     updateTicker();
+    broadcastRoomState(false);
   }
 
   function setArc(elId, pct) {
@@ -642,6 +727,7 @@
         const fId = btn.dataset.faction;
         const lv = Number(btn.dataset.lv);
         state.choices[fId] = lv;
+        state.syncedRoles.delete(fId);
         AudioEngine.playClick();
         syncFactionBoardState();
         updateResolveButton();
@@ -662,8 +748,9 @@
 
       const statusEl = card.querySelector(`[data-status-faction="${f.id}"]`);
       if (statusEl) {
-        statusEl.textContent = chosenLv ? `Level ${chosenLv}` : '待選';
-        statusEl.className = `fc-status ${chosenLv ? 'ready-lv' + chosenLv : ''}`;
+        const fromPhone = state.syncedRoles.has(f.id) && chosenLv;
+        statusEl.textContent = chosenLv ? `${fromPhone ? '📱 ' : ''}Level ${chosenLv}` : '待選';
+        statusEl.className = `fc-status ${chosenLv ? 'ready-lv' + chosenLv : ''} ${fromPhone ? 'from-phone' : ''}`;
       }
 
       card.querySelectorAll('.level-btn').forEach((btn) => {
@@ -890,6 +977,7 @@
     if (state.round < 3) {
       state.round += 1;
       state.choices = {};
+      state.syncedRoles.clear();
       resetTimer();
       renderWarRoom(true);
     } else {
@@ -1120,9 +1208,11 @@
 
     $('btnClearChoices').addEventListener('click', () => {
       state.choices = {};
+      state.syncedRoles.clear();
       AudioEngine.playClick();
       syncFactionBoardState();
       updateResolveButton();
+      broadcastRoomState(true);
     });
     $('btnUndoRound').addEventListener('click', () => undoLastRound(false));
     $('btnResolveRound').addEventListener('click', resolveCurrentRound);
@@ -1161,12 +1251,14 @@
   }
 
   function init() {
+    initRoomCode();
     try { state.qrBaseUrl = localStorage.getItem('oct2026_qr_base') || ''; } catch (e) {}
     bindEvents();
     renderBroadcastRoleGrid();
     renderPrepDossiers();
     renderIntroTimer();
     renderTimer();
+    initSyncBus();
     showScreen('broadcast');
   }
 

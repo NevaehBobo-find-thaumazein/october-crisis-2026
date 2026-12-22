@@ -303,6 +303,44 @@ body.edit-text-mode [contenteditable="true"]:focus {
   border-radius: 4px;
 }
 
+/* Live Sync Status Pill (Host Header) */
+.sync-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #cbd8eb;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+
+.sync-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.sync-status-pill.live {
+  color: #a7f3d0;
+  border-color: rgba(20, 176, 121, 0.6);
+  background: rgba(14, 138, 95, 0.25);
+}
+
+.sync-status-pill.live .sync-status-dot {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.fc-status.from-phone {
+  box-shadow: inset 0 0 0 1.5px rgba(14, 138, 95, 0.55);
+}
+
 .bc-btn {
   display: inline-flex;
   align-items: center;

@@ -3,445 +3,539 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>機密角色終端｜Psychoanalysis of Group TV</title>
+  <title>Psychoanalysis of Group TV｜專屬立場</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,900&family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,900&family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bfm-navy: #061838;
+      --bg: #ffffff;
+      --paper: #f7f8fa;
+      --ink: #111318;
+      --ink-soft: #525c6c;
+      --ink-muted: #7f8a9c;
+      --rule: #e2e6ed;
+      --rule-strong: #111318;
       --bfm-blue: #0047ab;
-      --bfm-blue-soft: #e6f0fc;
       --bfm-red: #c61b12;
-      --bfm-red-soft: #fdeceb;
       --emerald: #0e8a5f;
-      --emerald-soft: #e3f6ee;
       --amber: #d97c0c;
-      --amber-soft: #fef2e1;
-      --ink: #0c1728;
-      --ink-soft: #435368;
-      --border: #cfd9e7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #061838;
+      background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 84px;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Top BFMTV Mobile Header */
-    .tv-header {
+    body.edit-text-mode [contenteditable="true"] {
+      outline: 1.5px dashed #f59e0b;
+      outline-offset: 2px;
+      cursor: text;
+    }
+
+    body.edit-text-mode [contenteditable="true"]:focus {
+      outline: 2px solid #f59e0b;
+      background: #fef9e7;
+    }
+
+    /* ==================== MOBILE NEWS MASTHEAD ==================== */
+    .news-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: linear-gradient(90deg, #04122e 0%, #0b347a 60%, #04122e 100%);
-      border-bottom: 3px solid var(--bfm-red);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    }
-
-    .tv-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .tv-logo {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 20px;
-      font-weight: 900;
-      font-style: italic;
-      line-height: 1;
-    }
-
-    .tv-logo strong {
-      margin-left: 4px;
-      padding: 0 4px;
-      background: #fff;
-      color: #083988;
-      border-radius: 2px;
-    }
-
-    .tv-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: #b7d0f5;
-      letter-spacing: 0.06em;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hdr-btn {
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      padding: 6px 10px;
-      border-radius: 3px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .hdr-btn.active {
-      background: var(--bfm-red);
-      border-color: var(--bfm-red);
-    }
-
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px 14px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Role Identity Card */
-    .card {
       background: #ffffff;
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-    }
-
-    .role-banner {
-      padding: 14px 16px 12px;
-      color: #fff;
-      background: linear-gradient(135deg, #b81910 0%, #7d0d07 100%);
-    }
-
-    .role-banner.state-side {
-      background: linear-gradient(135deg, #0c48a8 0%, #052052 100%);
-    }
-
-    .role-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
-      opacity: 0.9;
-      margin-bottom: 4px;
-    }
-
-    .role-name {
-      font-size: 25px;
-      font-weight: 900;
-      line-height: 1.2;
-    }
-
-    .role-sub {
-      font-size: 12.5px;
-      opacity: 0.9;
-      margin-top: 3px;
-    }
-
-    .card-body {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .blurb {
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      line-height: 1.5;
-    }
-
-    .secret-box {
-      padding: 11px 13px;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      transition: filter 0.2s ease;
-    }
-
-    body.privacy-on .secret-box.sensitive {
-      filter: blur(7px);
-      user-select: none;
-    }
-
-    .secret-box.superego {
-      border-left: 5px solid var(--bfm-red);
-      background: var(--bfm-red-soft);
-    }
-
-    .secret-box.pressure {
-      border-left: 5px solid var(--amber);
-      background: var(--amber-soft);
-    }
-
-    .secret-box.theory {
-      border-left: 5px solid var(--bfm-blue);
-      background: var(--bfm-blue-soft);
-    }
-
-    .box-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--bfm-navy);
-      margin-bottom: 3px;
-    }
-
-    .secret-box p {
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .secret-box.theory p {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-soft);
-    }
-
-    /* Round Tabs & Action Selector */
-    .section-bar {
-      background: var(--bfm-navy);
-      color: #fff;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 3px solid var(--bfm-blue);
-    }
-
-    .section-bar h2 {
-      font-size: 15px;
-      font-weight: 900;
-    }
-
-    .section-bar span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: #9dc2f5;
-    }
-
-    .round-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #e9eff7;
-      border-bottom: 1.5px solid var(--border);
-    }
-
-    .round-tab {
-      font-family: inherit;
-      padding: 10px 6px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      color: var(--ink-soft);
-      border-bottom: 3px solid transparent;
-      transition: all 0.16s ease;
-    }
-
-    .round-tab strong {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .round-tab span {
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .round-tab.active {
-      background: #fff;
-      color: var(--bfm-navy);
-      border-bottom-color: var(--bfm-red);
-    }
-
-    .tab-picked {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 2px;
-      background: var(--bfm-blue);
-      color: #fff;
-      margin-top: 2px;
-    }
-
-    .round-context {
-      padding: 10px 14px;
-      background: #f4f7fc;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .rc-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--bfm-red);
-    }
-
-    .rc-title {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--bfm-navy);
-      margin: 2px 0;
-    }
-
-    .rc-desc {
-      font-size: 12.5px;
-      color: var(--ink-soft);
-      line-height: 1.45;
-    }
-
-    .action-list {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .act-card {
-      width: 100%;
-      text-align: left;
-      font-family: inherit;
-      background: #f7faff;
-      border: 2px solid var(--border);
-      border-left-width: 6px;
-      border-radius: 4px;
-      padding: 11px 13px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: all 0.15s ease;
-    }
-
-    .act-card[data-lv="1"] { border-left-color: var(--emerald); }
-    .act-card[data-lv="2"] { border-left-color: var(--amber); }
-    .act-card[data-lv="3"] { border-left-color: var(--bfm-red); }
-    .act-card[data-lv="4"] { border-left-color: #7d0c06; }
-
-    .act-top {
+      border-top: 4px solid var(--bfm-red);
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .act-lv {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 2px 7px;
+    .news-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1;
+      color: #061838;
+    }
+
+    .news-brand strong {
+      background: #061838;
+      color: #ffffff;
+      padding: 1px 4px;
       border-radius: 2px;
-      background: var(--bfm-navy);
-      color: #fff;
+      font-size: 0.92em;
     }
 
-    .act-card[data-lv="3"] .act-lv,
-    .act-card[data-lv="4"] .act-lv {
-      background: var(--bfm-red);
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .act-spectrum {
-      font-size: 11px;
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
       font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: #f1f4f9;
       color: var(--ink-soft);
     }
 
-    .act-card[data-lv="3"] .act-spectrum,
-    .act-card[data-lv="4"] .act-spectrum {
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .sync-pill.live { background: #e3f6ee; color: var(--emerald); }
+    .sync-pill.live .sync-dot { background: var(--emerald); }
+
+    .hdr-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f3f5f8;
+      border: 1px solid var(--rule);
+      padding: 4px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .hdr-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+
+    /* ==================== NEWS ARTICLE CONTAINER ==================== */
+    .news-main {
+      flex: 1;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ==================== PHASE LAYOUT SWITCHING ==================== */
+    /* Default (Lobby): Stance is HUGE & ONLY main element; Options hidden */
+    .options-section {
+      display: none;
+      order: 1;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .stance-section {
+      order: 2;
+      transition: all 0.35s ease;
+    }
+
+    .finale-banner {
+      display: none;
+      order: 0;
+    }
+
+    /* ROUND PHASE: Options jump to TOP & become LARGE; Stance shrinks below */
+    body[data-phase="round"] .options-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    body[data-phase="round"] .lobby-wait-bar {
+      display: none;
+    }
+
+    /* FINALE PHASE */
+    body[data-phase="finale"] .finale-banner {
+      display: block;
+    }
+
+    body[data-phase="finale"] .lobby-wait-bar {
+      display: none;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== STANCE SECTION (LARGE IN LOBBY -> COMPACT IN ROUND) ==================== */
+    .stance-article {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .article-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+    }
+
+    .kicker-red {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--bfm-red);
+      text-transform: uppercase;
+    }
+
+    .side-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 2px;
+      background: #fdeceb;
       color: var(--bfm-red);
     }
 
-    .act-title {
-      font-size: 16px;
+    .side-tag.state-side {
+      background: #e6f0fc;
+      color: var(--bfm-blue);
+    }
+
+    .stance-role-headline {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: clamp(32px, 9vw, 42px);
       font-weight: 900;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .stance-quote-block {
+      border-left: 5px solid var(--bfm-red);
+      padding: 16px 16px 16px 18px;
+      background: var(--paper);
+    }
+
+    .stance-quote-block.state-side {
+      border-left-color: var(--bfm-blue);
+    }
+
+    .stance-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--bfm-red);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .stance-quote-block.state-side .stance-label {
+      color: var(--bfm-blue);
+    }
+
+    .stance-main-text {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: clamp(23px, 6.4vw, 30px);
+      font-weight: 900;
+      line-height: 1.42;
       color: var(--ink);
     }
 
-    .act-desc {
-      font-size: 13px;
+    .stance-pressure-line {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 14.5px;
+      font-weight: 500;
       color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* COMPACT STANCE STYLE WHEN IN ROUND OR FINALE */
+    body[data-phase="round"] .stance-section,
+    body[data-phase="finale"] .stance-section {
+      border-top: 1.5px solid var(--rule);
+      padding-top: 12px;
+    }
+
+    body[data-phase="round"] .article-kicker-row,
+    body[data-phase="finale"] .article-kicker-row {
+      padding-bottom: 4px;
+      border-bottom: none;
+    }
+
+    body[data-phase="round"] .stance-article,
+    body[data-phase="finale"] .stance-article {
+      gap: 6px;
+    }
+
+    body[data-phase="round"] .stance-role-headline,
+    body[data-phase="finale"] .stance-role-headline {
+      font-size: 18px;
+    }
+
+    body[data-phase="round"] .stance-quote-block,
+    body[data-phase="finale"] .stance-quote-block {
+      padding: 10px 12px;
+      border-left-width: 4px;
+    }
+
+    body[data-phase="round"] .stance-label,
+    body[data-phase="finale"] .stance-label {
+      font-size: 10px;
+      margin-bottom: 3px;
+    }
+
+    body[data-phase="round"] .stance-main-text,
+    body[data-phase="finale"] .stance-main-text {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
       line-height: 1.45;
     }
 
-    /* Active selected action card */
-    .act-card.selected[data-lv="1"] { background: var(--emerald); border-color: #085a3d; color: #fff; }
-    .act-card.selected[data-lv="2"] { background: var(--amber); border-color: #935105; color: #fff; }
-    .act-card.selected[data-lv="3"] { background: var(--bfm-red); border-color: #770d08; color: #fff; }
-    .act-card.selected[data-lv="4"] { background: #7f0d07; border-color: #3a0402; color: #fff; }
-
-    .act-card.selected .act-title,
-    .act-card.selected .act-desc,
-    .act-card.selected .act-spectrum {
-      color: #fff;
+    body[data-phase="round"] .stance-pressure-line,
+    body[data-phase="finale"] .stance-pressure-line {
+      margin-top: 6px;
+      padding-top: 6px;
+      font-size: 12px;
     }
 
-    /* Sticky Bottom Decision Dock */
-    .decision-dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 60;
-      background: linear-gradient(180deg, #d72b1e 0%, #99130a 100%);
-      color: #fff;
-      padding: 11px 16px;
+    /* Lobby Waiting Footer */
+    .lobby-wait-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.38);
+      font-size: 12.5px;
+      color: var(--ink-soft);
     }
 
-    .decision-dock.empty {
-      background: #0c224a;
+    .wait-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bfm-red);
+      margin-right: 6px;
+      animation: pulse 1.2s infinite;
     }
 
-    .dock-text strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 900;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
 
-    .dock-text span {
+    .manual-open-btn {
+      font-family: inherit;
       font-size: 11.5px;
-      opacity: 0.9;
-    }
-
-    .dock-trail {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 5px 9px;
-      border-radius: 3px;
+      font-weight: 700;
+      color: var(--bfm-blue);
+      background: none;
+      border: none;
+      text-decoration: underline;
+      cursor: pointer;
       white-space: nowrap;
     }
 
+    /* ==================== OPTIONS SECTION (HERO ON TOP DURING ROUND!) ==================== */
+    .round-news-head {
+      border-bottom: 2px solid var(--rule-strong);
+      padding-bottom: 10px;
+    }
+
+    .round-live-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .round-live-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--bfm-red);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .round-date-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .round-headline {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: clamp(22px, 6vw, 28px);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* Big Clean Action Option Cards */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-card {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: #ffffff;
+      border: 2px solid var(--rule);
+      border-left: 6px solid var(--ink);
+      border-radius: 4px;
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+
+    .opt-card[data-lv="1"] { border-left-color: var(--emerald); }
+    .opt-card[data-lv="2"] { border-left-color: var(--amber); }
+    .opt-card[data-lv="3"] { border-left-color: var(--bfm-red); }
+    .opt-card[data-lv="4"] { border-left-color: #7d0c06; }
+
+    .opt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .opt-lv {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .opt-card[data-lv="1"] .opt-lv { color: var(--emerald); }
+    .opt-card[data-lv="2"] .opt-lv { color: var(--amber); }
+    .opt-card[data-lv="3"] .opt-lv { color: var(--bfm-red); }
+    .opt-card[data-lv="4"] .opt-lv { color: #7d0c06; }
+
+    .opt-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .opt-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: clamp(18px, 5vw, 22px);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* Selected State */
+    .opt-card.selected[data-lv="1"] { background: var(--emerald); border-color: #085a3d; }
+    .opt-card.selected[data-lv="2"] { background: var(--amber); border-color: #935105; }
+    .opt-card.selected[data-lv="3"] { background: var(--bfm-red); border-color: #770d08; }
+    .opt-card.selected[data-lv="4"] { background: #7f0d07; border-color: #3a0402; }
+
+    .opt-card.selected .opt-lv,
+    .opt-card.selected .opt-tag,
+    .opt-card.selected .opt-title {
+      color: #ffffff;
+    }
+
+    .sync-confirm-bar {
+      padding: 10px 14px;
+      border-radius: 3px;
+      background: #f1f5fb;
+      border-left: 4px solid var(--bfm-blue);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sync-confirm-bar.sent {
+      background: #e3f6ee;
+      border-left-color: var(--emerald);
+      color: #095c3f;
+    }
+
+    /* Finale Banner */
+    .finale-banner {
+      background: #061838;
+      color: #ffffff;
+      padding: 16px;
+      border-left: 5px solid var(--bfm-red);
+      border-radius: 3px;
+    }
+
+    .finale-banner h2 {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .finale-banner p {
+      font-size: 13px;
+      color: #cfe0f5;
+    }
+
+    .finale-trail {
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffd166;
+    }
+
     /* Role Picker Fallback (if opened without ?role=...) */
-    .picker-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+    .picker-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 24px;
+      font-weight: 900;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+    }
+
+    .picker-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
@@ -450,289 +544,309 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 16px;
-      background: #fff;
-      border-radius: 4px;
-      border-left: 6px solid var(--bfm-red);
+      background: var(--paper);
+      border: 1.5px solid var(--rule);
+      border-left: 5px solid var(--bfm-red);
       text-decoration: none;
       color: var(--ink);
+      font-size: 17px;
       font-weight: 900;
-      font-size: 16px;
     }
 
-    .picker-link.state-side {
-      border-left-color: var(--bfm-blue);
-    }
-
-    .picker-link span {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
+    .picker-link.state-side { border-left-color: var(--bfm-blue); }
   </style>
 </head>
-<body>
-  <header class="tv-header">
-    <div class="tv-brand">
-      <div class="tv-logo">Psychoanalysis of Group<strong>TV</strong></div>
-      <div class="tv-sub">CONFIDENTIEL · 2026 十月危機 專屬角色終端</div>
-    </div>
-    <div class="header-actions">
-      <button class="hdr-btn" id="btnPrivacy">👁 防偷窺</button>
-      <a class="hdr-btn" href="index.html">← 主畫面</a>
+<body data-phase="lobby">
+  <header class="news-header">
+    <div class="news-brand">Psychoanalysis of Group<strong>TV</strong></div>
+    <div class="header-right">
+      <div class="sync-pill" id="syncPill">
+        <span class="sync-dot"></span>
+        <span id="syncText">連線中</span>
+      </div>
+      <button class="hdr-btn" id="btnEditText">✎ 改字</button>
     </div>
   </header>
 
-  <main class="container" id="appRoot"></main>
+  <main class="news-main" id="appRoot"></main>
 
-  <div class="decision-dock empty" id="decisionDock" style="display:none;">
-    <div class="dock-text">
-      <strong id="dockMain">請選擇本回合行動卡</strong>
-      <span id="dockSub">點擊上方 Lv.1–Lv.4 即可暫存本回合決定</span>
-    </div>
-    <div class="dock-trail" id="dockTrail">R1:- · R2:- · R3:-</div>
-  </div>
-
+  <script src="sync-bus.js"></script>
   <script>
     (function () {
+      'use strict';
+
       const ROLES = {
         students: {
           id: 'students', num: '01', name: '高中生代表', side: 'protest',
-          sub: 'Lycéens · 賽納-聖但尼與全法校園',
-          blurb: '面對三分之二學校缺師資與破舊校舍，從馬約特省一路封校串連，走上街頭要求被聽見。',
           superego: '迫使政府正面承諾補足師資與校舍經費，讓教室不再空著。',
-          pressure: '未成年人缺乏選票與政治話語權，純粹和平請願極易被體制無視。',
-          theory: '【情境論】在「主體性受阻」下，暴力往往不是預謀，而是被看見的最後手段。',
+          pressure: '缺乏政治話語權，純粹和平請願極易被無視。',
           actions: [
-            { lv: 1, spec: '體制內和平', title: '請願、連署與和平舉牌', desc: '遞交校園陳情書、在街頭和平遊行舉起「缺老師」紙板標語。' },
-            { lv: 2, spec: '非物理阻斷', title: '全法高中封校與聯合罷課', desc: '透過社群串連各地高中封鎖校門、癱瘓教學秩序以迫使教育部回應。' },
-            { lv: 3, spec: '針對「物」破壞 · 跨過紅線', title: '校門焚燒路障與破壞公物', desc: '在被封鎖的校門前焚燒垃圾桶路障、衝撞市政設施製造媒體震撼。' },
-            { lv: 4, spec: '針對「人」傷害 · 全面升級', title: '投擲石塊煙火正面衝撞警方', desc: '與前線鎮暴警察爆發直接肢體與投擲物衝突，對抗全面升級。' }
+            { lv: 1, tag: '體制內和平', title: '請願連署、和平舉牌遊行' },
+            { lv: 2, tag: '非物理阻斷', title: '全法高中封校與聯合罷課' },
+            { lv: 3, tag: '針對「物」破壞', title: '校門焚燒路障與破壞公物' },
+            { lv: 4, tag: '針對「人」傷害', title: '投擲石塊煙火正面衝撞警方' }
           ]
         },
         cfdt: {
           id: 'cfdt', num: '02', name: '改良派工會 (CFDT)', side: 'protest',
-          sub: '務實協商路線 · 法國最大工會',
-          blurb: '偏好透過集體談判達成妥協，對 10/17 街頭暴力立場最為強硬譴責。',
-          superego: '爭取公務員解凍薪資與具體談判成果，且「必須與街頭暴力明確切割」。',
-          pressure: '若街頭失控卻不表態切割，會立刻喪失中產階級與社會大眾支持。',
-          theory: '【路線分歧】當溫和工會選擇體制內協商、街頭卻走向破壞，運動正當性將劇烈撕裂。',
+          superego: '爭取公務員解凍薪資，且必須與街頭暴力明確切割。',
+          pressure: '街頭失控若不表態切割，會立刻喪失社會支持。',
           actions: [
-            { lv: 1, spec: '體制內和平', title: '譴責暴力並重返總理府協商', desc: '發表正式聲明與街頭破壞切割，呼籲政府重啟談判桌對話。' },
-            { lv: 2, spec: '非物理阻斷', title: '發動有序跨業合法罷工日', desc: '號召紀律嚴明的公私部門跨業大罷工，以經濟代價向政府施壓。' },
-            { lv: 3, spec: '針對「物」破壞 · 跨過紅線', title: '默許激進封鎖與佔領公署', desc: '不再切割前線激進手段，默許群眾破壞交通設施與公署象徵。' },
-            { lv: 4, spec: '針對「人」傷害 · 全面升級', title: '放棄和平控場與警力對撞', desc: '全面退出體制協商，前線群眾與鎮暴警力爆發激烈物理衝突。' }
+            { lv: 1, tag: '體制內和平', title: '譴責暴力並重返總理府協商' },
+            { lv: 2, tag: '非物理阻斷', title: '發動有序跨業合法罷工日' },
+            { lv: 3, tag: '針對「物」破壞', title: '默許激進封鎖與佔領公署' },
+            { lv: 4, tag: '針對「人」傷害', title: '放棄和平控場與警力正面對撞' }
           ]
         },
         cgt: {
           id: 'cgt', num: '03', name: '激進派工會 (CGT)', side: 'protest',
-          sub: '革命工團主義 · 總罷工傳統',
-          blurb: '主導鐵路、能源與港口強硬動員，與 FSU 教師工會站在聲援學生第一線。',
-          superego: '透過全國跨業大罷工力挺學生，逼迫政府撤回 2027 緊縮預算。',
-          pressure: '如果政府始終寸步不讓，基層會員將質疑罷工無效而轉向更激烈手段。',
-          theory: '【夜間性的超我】議會制衡薄弱下，走上街頭與總罷工成為制度化的施壓管道。',
+          superego: '透過全國跨業大罷工力挺學生，逼迫政府撤回緊縮預算。',
+          pressure: '政府若寸步不讓，基層會員會質疑罷工無效。',
           actions: [
-            { lv: 1, spec: '體制內和平', title: '口頭呼籲與廣場和平集會', desc: '發布聯合新聞稿聲援校園，於共和國廣場舉辦和平演說集會。' },
-            { lv: 2, spec: '非物理阻斷', title: '全國鐵路、港口與能源總罷工', desc: '切斷交通與物流命脈，串連 50 萬跨業勞工上街癱瘓經濟運作。' },
-            { lv: 3, spec: '針對「物」破壞 · 跨過紅線', title: '街頭築路障與衝擊財團據點', desc: '封鎖城市幹道並點燃路障，衝擊政府機關與大型企業總部。' },
-            { lv: 4, spec: '針對「人」傷害 · 全面升級', title: '前線糾察與鎮暴警力武力對峙', desc: '直接衝破警方防線，與防暴警察爆發激烈肢體與器械衝突。' }
+            { lv: 1, tag: '體制內和平', title: '口頭呼籲與廣場和平集會' },
+            { lv: 2, tag: '非物理阻斷', title: '全國鐵路、港口與能源總罷工' },
+            { lv: 3, tag: '針對「物」破壞', title: '街頭築路障與衝擊機關據點' },
+            { lv: 4, tag: '針對「人」傷害', title: '前線糾察與鎮暴警力武力對峙' }
           ]
         },
         radicals: {
           id: 'radicals', num: '04', name: '黃背心／激進派', side: 'protest',
-          sub: '反高生活成本 · 街頭自主行動者',
-          blurb: '深感被菁英與體制背叛，與學生及反緊縮抗議在十月街頭匯流。',
-          superego: '絕不信任體制內敷衍協商，必須製造足夠震撼迫使巴黎菁英妥協。',
-          pressure: '行動一旦失控，極易成為媒體與政客轉移焦點的「替罪羊」藉口。',
-          theory: '【替罪羊機制】暴力畫面一旦傳開，複雜的貧富與教育問題立刻被簡化成單一歸因。',
+          superego: '不信任體制內敷衍協商，必須製造震撼迫使菁英妥協。',
+          pressure: '行動失控極易成為媒體與政客轉移焦點的目標。',
           actions: [
-            { lv: 1, spec: '體制內和平', title: '和平發聲與公民廣場集結', desc: '在廣場高舉反高生活成本標語，與市民及新世界樂團和平同行。' },
-            { lv: 2, spec: '非物理阻斷', title: '佔領高速公路收費站與圓環', desc: '發起全國圓環封鎖與無暴力交通阻斷，打擊商業與通勤運作。' },
-            { lv: 3, spec: '針對「物」破壞 · 跨過紅線', title: '火燒路障、精品店與市政廳', desc: '點燃街頭路障、砸毀精品店櫥窗並波及利摩日歷史市政廳。' },
-            { lv: 4, spec: '針對「人」傷害 · 全面升級', title: '投擲汽油彈與襲擊鎮暴警車', desc: '向警車與防暴人員投擲燃燒瓶，讓街頭陷入全面流血混戰。' }
+            { lv: 1, tag: '體制內和平', title: '和平發聲與廣場集結' },
+            { lv: 2, tag: '非物理阻斷', title: '佔領高速公路收費站與圓環' },
+            { lv: 3, tag: '針對「物」破壞', title: '火燒路障、精品店與市政廳' },
+            { lv: 4, tag: '針對「人」傷害', title: '投擲汽油彈與襲擊鎮暴警車' }
           ]
         },
         government: {
           id: 'government', num: '05', name: '馬克宏政府', side: 'state',
-          sub: '愛麗舍宮與總理府 · 行政當局',
-          blurb: '面臨財政赤字與 2027 緊縮預算壓力，既拿不出資源又不願在秩序上示弱。',
-          superego: '死守 2027 緊縮預算底線，絕不能在街頭暴力面前顯露軟弱。',
-          pressure: '過度強硬將引爆跨階層大匯流，並迫使輿論反彈同情未成年抗議者。',
-          theory: '【道德盲視與外在歸因】預算表上刪減 1,588 教職只是一行數字，卻在郊區化作無師教室。',
+          superego: '守住 2027 緊縮預算底線，絕不在秩序上示弱。',
+          pressure: '過度強硬將引爆跨階層大匯流與輿論反彈。',
           actions: [
-            { lv: 1, spec: '體制內拖延', title: '口頭研議與財政紀律敷衍', desc: '召開無實質讓步的會議，重申緊縮預算不變、對和平訴求冷處理。' },
-            { lv: 2, spec: '局部戒備微調', title: '最低級距薪資微調＋局部戒備', desc: '釋出有限度微調安撫基層，同時發布口頭警告與重點區戒備。' },
-            { lv: 3, spec: '強制驅離清場 · 跨過紅線', title: '歸咎反對黨並授權強力驅離', desc: '指控極左派煽動暴動，下令警方動用催淚彈驅離與大規模拘留。' },
-            { lv: 4, spec: '全面宵禁鎮壓 · 立法收網', title: '全國宵禁＋「破壞者付費」立法', desc: '授權高強度清場並加速通過連帶賠償與 691 號警械法案收網。' }
+            { lv: 1, tag: '體制內拖延', title: '口頭研議拖延、財政底線不變' },
+            { lv: 2, tag: '局部戒備微調', title: '最低級距微調安撫＋局部戒備' },
+            { lv: 3, tag: '強制驅離清場', title: '授權警方催淚彈驅離與大逮捕' },
+            { lv: 4, tag: '全面宵禁鎮壓', title: '全面宵禁與立法嚴懲收網' }
           ]
         },
         police: {
           id: 'police', num: '06', name: '鎮暴軍警', side: 'state',
-          sub: 'CRS / 憲兵隊 · 國家秩序執行者',
-          blurb: '高度服從國家權威而非社區信任；面對數十萬群眾與縱火承受巨大執法壓力。',
-          superego: '絕對服從國家命令、不惜一切代價迅速恢復街頭秩序。',
-          pressure: '面對縱火、挑釁與同袍受傷，極易在匿名面罩下滑向「過剩服從」。',
-          theory: '【代理人心態與去個人化】頭盔與指令讓責任感稀釋，面前的少年被簡化為「威脅」。',
+          superego: '絕對服從國家權威、迅速恢復街頭秩序。',
+          pressure: '面對縱火與同袍受傷，前線極易進入高壓失控。',
           actions: [
-            { lv: 1, spec: '克制戒護', title: '外圍戒護與基本動線隔離', desc: '維持遊行路線秩序與安全距離，克制不使用強制驅離武力。' },
-            { lv: 2, spec: '局部警戒', title: '舉牌警告與定點盤查封鎖', desc: '部署盾牌防線、封鎖重點街口並對可疑人員進行局部盤查警告。' },
-            { lv: 3, spec: '催淚彈驅離 · 跨過紅線', title: '大規模催淚彈驅離與拘留', desc: '單日發射逾 2 萬枚催淚彈驅散群眾，大規模包圍拘留示威者。' },
-            { lv: 4, spec: '全面武力鎮壓 · 過剩服從', title: '近距離 LBD 球彈槍與震撼彈清場', desc: '在濃煙高壓下近距離發射防暴球彈槍與震撼彈，強力全面鎮壓。' }
+            { lv: 1, tag: '克制戒護', title: '外圍戒護與基本動線隔離' },
+            { lv: 2, tag: '局部警戒', title: '舉牌警告與定點盤查封鎖' },
+            { lv: 3, tag: '催淚彈驅離', title: '大規模催淚彈驅離與拘留' },
+            { lv: 4, tag: '全面武力鎮壓', title: '近距離球彈槍 (LBD) 強力清場' }
           ]
         }
       };
 
       const ROUNDS = [
-        { num: 1, label: '8–9月 封校罷工', date: '2026 年 8 月底 — 9 月底', title: '封校浪潮與 9/29 全國大罷工', desc: '馬約特省罷課蔓延至全法高中；9 月底 150 場以上示威爆發，逾百人被捕。' },
-        { num: 2, label: '10月上 少年重傷', date: '2026 年 10 月上半', title: '少年重傷與拘留 7,950 人', desc: '累計拘留 7,950 人（85.2% 未成年），朗斯與圖爾少年重傷，工會路線分歧浮現。' },
-        { num: 3, label: '10/17 市政廳之火', date: '2026 年 10 月 17 日', title: '55 萬人上街、利摩日市政廳起火', desc: '全國 55 萬人上街，警方單日發射 2.2 萬枚催淚彈，各方開始尋找「替罪羊」。' }
+        { num: 1, date: '8 月底 — 9 月底', title: '封校浪潮與 9/29 全國大罷工' },
+        { num: 2, date: '10 月上半', title: '少年重傷與拘留 7,950 人' },
+        { num: 3, date: '10 月 17 日', title: '55 萬人上街、利摩日市政廳起火' }
       ];
 
       const params = new URLSearchParams(window.location.search);
       const roleKey = params.get('role');
+      const roomCode = params.get('room') || 'default_room';
       const role = ROLES[roleKey];
       const root = document.getElementById('appRoot');
-      const dock = document.getElementById('decisionDock');
 
-      // Privacy toggle
-      const btnPrivacy = document.getElementById('btnPrivacy');
-      btnPrivacy.addEventListener('click', () => {
-        const on = document.body.classList.toggle('privacy-on');
-        btnPrivacy.classList.toggle('active', on);
-        btnPrivacy.textContent = on ? '🙈 已遮蔽機密' : '👁 防偷窺';
+      let phase = 'lobby'; // 'lobby' | 'round' | 'finale'
+      let currentRound = 1;
+      let editMode = false;
+      const picks = {}; // { 1: lv, 2: lv, 3: lv }
+      let bus = null;
+
+      // Direct scoped edit mode
+      const EDIT_SEL = '.news-brand, .kicker-red, .side-tag, .stance-role-headline, .stance-label, .stance-main-text, .stance-pressure-line, .round-headline, .opt-lv, .opt-tag, .opt-title';
+      const btnEdit = document.getElementById('btnEditText');
+      btnEdit.addEventListener('click', () => {
+        editMode = !editMode;
+        document.body.classList.toggle('edit-text-mode', editMode);
+        btnEdit.classList.toggle('active', editMode);
+        btnEdit.textContent = editMode ? '✓ 完成' : '✎ 改字';
+        document.querySelectorAll(EDIT_SEL).forEach((el) => {
+          if (editMode) {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'false');
+          } else {
+            el.removeAttribute('contenteditable');
+          }
+        });
       });
 
       if (!role) {
         root.innerHTML = `
-          <div class="card">
-            <div class="section-bar">
-              <h2>請選擇你的陣營角色</h2>
-              <span>6 FACTIONS</span>
-            </div>
-            <div class="card-body">
-              <div class="picker-grid">
-                ${Object.values(ROLES).map(r => `
-                  <a class="picker-link ${r.side === 'state' ? 'state-side' : ''}" href="role.html?role=${r.id}">
-                    <div>#${r.num} ${r.name}</div>
-                    <span>進入查看 →</span>
-                  </a>
-                `).join('')}
-              </div>
-            </div>
+          <h1 class="picker-title">選擇你的陣營立場</h1>
+          <div class="picker-list">
+            ${Object.values(ROLES).map(r => `
+              <a class="picker-link ${r.side === 'state' ? 'state-side' : ''}" href="role.html?role=${r.id}&room=${encodeURIComponent(roomCode)}">
+                <span>#${r.num} ${r.name}</span>
+                <span>→</span>
+              </a>
+            `).join('')}
           </div>
         `;
         return;
       }
 
-      document.title = `#${role.num} ${role.name}｜Psychoanalysis of Group TV`;
-      const storageKey = `oct2026_choices_${role.id}`;
-      let savedChoices = {};
-      try {
-        savedChoices = JSON.parse(localStorage.getItem(storageKey) || '{}');
-      } catch (e) {
-        savedChoices = {};
+      document.title = `${role.name}｜Psychoanalysis of Group TV`;
+      const isState = role.side === 'state';
+
+      // Build static DOM once so F12 / ✎ 改字 edits persist cleanly across selections!
+      root.innerHTML = `
+        <!-- Finale Summary Banner (shown only in finale phase) -->
+        <section class="finale-banner" id="finaleBanner">
+          <h2>2026 年 11 月特別號已發行</h2>
+          <p>請觀看大螢幕《巴黎紀事報》頭版結果與覆盤揭曉。</p>
+          <div class="finale-trail" id="finaleTrail"></div>
+        </section>
+
+        <!-- Options Section (Hidden in lobby; jumps to TOP & LARGE in round phase) -->
+        <section class="options-section" id="optionsSection" aria-label="行動選項">
+          <div class="round-news-head">
+            <div class="round-live-row">
+              <span class="round-live-pill" id="roundPill">● DIRECT · ROUND 1</span>
+              <span class="round-date-txt" id="roundDate">8 月底 — 9 月底</span>
+            </div>
+            <h2 class="round-headline" id="roundTitle">封校浪潮與 9/29 全國大罷工</h2>
+          </div>
+
+          <div class="options-list" id="optionsList">
+            ${role.actions.map(act => `
+              <button class="opt-card" data-lv="${act.lv}">
+                <div class="opt-top">
+                  <span class="opt-lv">Level ${act.lv}</span>
+                  <span class="opt-tag">${act.tag}</span>
+                </div>
+                <div class="opt-title">${act.title}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="sync-confirm-bar" id="syncConfirmBar">
+            <span id="syncConfirmText">請點選上方 Level 1–Level 4 選項</span>
+          </div>
+        </section>
+
+        <!-- Stance Section (HUGE & ONLY content in lobby; shrinks below options in round phase) -->
+        <section class="stance-section" aria-label="我的立場">
+          <article class="stance-article">
+            <div class="article-kicker-row">
+              <span class="kicker-red">2026 十月危機 · 獨家立場</span>
+              <span class="side-tag ${isState ? 'state-side' : ''}">${isState ? '國家機器' : '抗議陣營'}</span>
+            </div>
+
+            <h1 class="stance-role-headline">${role.name}</h1>
+
+            <div class="stance-quote-block ${isState ? 'state-side' : ''}">
+              <div class="stance-label">★ 我的立場</div>
+              <p class="stance-main-text">${role.superego}</p>
+              <p class="stance-pressure-line">⚠ ${role.pressure}</p>
+            </div>
+          </article>
+
+          <div class="lobby-wait-bar">
+            <div><span class="wait-dot"></span>大廳準備中，等待主播進入回合…</div>
+            <button class="manual-open-btn" id="btnManualOpen">展開選項</button>
+          </div>
+        </section>
+      `;
+
+      function applyPhaseUI() {
+        document.body.dataset.phase = phase;
+        const rObj = ROUNDS[currentRound - 1] || ROUNDS[0];
+        document.getElementById('roundPill').textContent = `● DIRECT · ROUND ${rObj.num}`;
+        document.getElementById('roundDate').textContent = rObj.date;
+        document.getElementById('roundTitle').textContent = rObj.title;
+
+        syncSelectionUI();
+
+        document.getElementById('finaleTrail').textContent =
+          `我的三回合選擇：R1 ${picks[1] ? 'Level ' + picks[1] : '-'} · R2 ${picks[2] ? 'Level ' + picks[2] : '-'} · R3 ${picks[3] ? 'Level ' + picks[3] : '-'}`;
       }
-      let currentRound = 1;
 
-      function render() {
-        const rObj = ROUNDS[currentRound - 1];
-        const chosenLv = savedChoices[currentRound] || null;
-
-        root.innerHTML = `
-          <section class="card">
-            <div class="role-banner ${role.side === 'state' ? 'state-side' : ''}">
-              <div class="role-meta-row">
-                <span>DOSSIER #${role.num} · CONFIDENTIEL</span>
-                <span>${role.side === 'state' ? '國家機器 · ÉTAT' : '抗議陣營 · MOUVEMENT'}</span>
-              </div>
-              <h1 class="role-name">${role.name}</h1>
-              <div class="role-sub">${role.sub}</div>
-            </div>
-            <div class="card-body">
-              <p class="blurb">${role.blurb}</p>
-              <div class="secret-box superego sensitive">
-                <div class="box-label">★ 你的秘密超我（勝利執念 · 切勿洩漏）</div>
-                <p>${role.superego}</p>
-              </div>
-              <div class="secret-box pressure sensitive">
-                <div class="box-label">⚠ 內建情境壓力（你的弱點）</div>
-                <p>${role.pressure}</p>
-              </div>
-              <div class="secret-box theory">
-                <div class="box-label">§ 對應心理機制提示</div>
-                <p>${role.theory}</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="card">
-            <div class="section-bar">
-              <h2>三回合行動選項卡</h2>
-              <span>選擇後向主持人報牌</span>
-            </div>
-            <div class="round-tabs">
-              ${ROUNDS.map(r => `
-                <button class="round-tab ${r.num === currentRound ? 'active' : ''}" data-r="${r.num}">
-                  <strong>ROUND ${r.num}</strong>
-                  <span>${r.label}</span>
-                  ${savedChoices[r.num] ? `<span class="tab-picked">已選 Lv.${savedChoices[r.num]}</span>` : ''}
-                </button>
-              `).join('')}
-            </div>
-            <div class="round-context">
-              <div class="rc-date">${rObj.date}</div>
-              <div class="rc-title">${rObj.title}</div>
-              <div class="rc-desc">${rObj.desc}</div>
-            </div>
-            <div class="action-list">
-              ${role.actions.map(act => `
-                <button class="act-card ${chosenLv === act.lv ? 'selected' : ''}" data-lv="${act.lv}">
-                  <div class="act-top">
-                    <span class="act-lv">Lv.${act.lv}</span>
-                    <span class="act-spectrum">${act.spec}</span>
-                  </div>
-                  <div class="act-title">${act.title}</div>
-                  <div class="act-desc">${act.desc}</div>
-                </button>
-              `).join('')}
-            </div>
-          </section>
-        `;
-
-        // Bind round tabs
-        root.querySelectorAll('.round-tab').forEach(btn => {
-          btn.addEventListener('click', () => {
-            currentRound = Number(btn.dataset.r);
-            render();
-          });
+      function syncSelectionUI() {
+        const chosenLv = picks[currentRound] || null;
+        document.querySelectorAll('.opt-card').forEach((card) => {
+          card.classList.toggle('selected', Number(card.dataset.lv) === chosenLv);
         });
 
-        // Bind action cards
-        root.querySelectorAll('.act-card').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const lv = Number(btn.dataset.lv);
-            savedChoices[currentRound] = lv;
-            try { localStorage.setItem(storageKey, JSON.stringify(savedChoices)); } catch (e) {}
-            render();
-          });
-        });
-
-        // Update bottom decision dock
-        dock.style.display = 'flex';
+        const bar = document.getElementById('syncConfirmBar');
+        const txt = document.getElementById('syncConfirmText');
         if (chosenLv) {
-          const act = role.actions[chosenLv - 1];
-          dock.classList.remove('empty');
-          document.getElementById('dockMain').textContent = `R${currentRound} 已鎖定：Lv.${chosenLv} ${act.title}`;
-          document.getElementById('dockSub').textContent = '倒數結束時請向主持人報出你的層級（可隨時點上方更改）';
+          bar.classList.add('sent');
+          txt.textContent = `✓ 已選擇 Level ${chosenLv} 並同步至大螢幕（可隨時更改）`;
         } else {
-          dock.classList.add('empty');
-          document.getElementById('dockMain').textContent = `Round ${currentRound} 尚未選擇行動`;
-          document.getElementById('dockSub').textContent = '請閱讀情境後點擊上方 Lv.1–Lv.4 行動卡';
+          bar.classList.remove('sent');
+          txt.textContent = `請點選上方 Level 1–Level 4，結果會即時同步至主畫面`;
         }
-        document.getElementById('dockTrail').textContent =
-          `R1:${savedChoices[1] ? 'Lv.' + savedChoices[1] : '-'} · R2:${savedChoices[2] ? 'Lv.' + savedChoices[2] : '-'} · R3:${savedChoices[3] ? 'Lv.' + savedChoices[3] : '-'}`;
       }
 
-      render();
+      // Bind Option Card Clicks -> Sync immediately to Host!
+      document.querySelectorAll('.opt-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          if (editMode) return;
+          const lv = Number(card.dataset.lv);
+          picks[currentRound] = lv;
+          syncSelectionUI();
+
+          if (bus) {
+            bus.publish(`pick/${role.id}`, {
+              role: role.id,
+              round: currentRound,
+              lv,
+              ts: Date.now()
+            }, false);
+          }
+        });
+      });
+
+      // Manual fallback toggle in case presenter is offline
+      document.getElementById('btnManualOpen').addEventListener('click', () => {
+        if (editMode) return;
+        phase = 'round';
+        applyPhaseUI();
+      });
+
+      // Connect Real-Time SyncBus to Host Room
+      if (window.SyncBus) {
+        const syncPill = document.getElementById('syncPill');
+        const syncText = document.getElementById('syncText');
+
+        bus = window.SyncBus.create(
+          roomCode,
+          (status) => {
+            if (status === 'connected') {
+              syncPill.classList.add('live');
+              syncText.textContent = '已同步';
+            } else {
+              syncPill.classList.remove('live');
+              syncText.textContent = '重連中';
+            }
+          },
+          (topic, data) => {
+            if (topic === 'state' && data && typeof data === 'object') {
+              if (data.phase) phase = data.phase;
+              if (data.round) currentRound = Number(data.round);
+              if (data.resetChoices) {
+                delete picks[currentRound];
+              }
+              applyPhaseUI();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }
+        );
+
+        bus.subscribe('state');
+      }
+
+      applyPhaseUI();
     })();
   </script>
 </body>

@@ -50,6 +50,10 @@
 
       <!-- Minimal Studio Control Deck -->
       <div class="broadcast-controls">
+        <div class="sync-status-pill" id="syncStatusIntro" title="手機即時同步狀態">
+          <span class="sync-status-dot"></span>
+          <span id="syncStatusIntroText">同步中</span>
+        </div>
         <button class="bc-btn" id="btnIntroTimerToggle" title="開始／暫停 1:30 倒數 (Space)">
           <span id="introTimerBtnIcon">▶</span>
           <span id="introTimerBtnLabel">1:30</span>
@@ -246,6 +250,10 @@
 
       <!-- Minimal Host Utility Controls -->
       <div class="masthead-controls">
+        <div class="sync-status-pill" id="syncStatusStudio" title="手機即時同步狀態">
+          <span class="sync-status-dot"></span>
+          <span id="syncStatusStudioText">同步中</span>
+        </div>
         <div class="tension-badge" id="tensionBadge">
           <span class="pulse-dot"></span>
           <span id="tensionLabel">事態穩定</span>
@@ -689,6 +697,7 @@
 
   <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 
+  <script src="sync-bus.js"></script>
   <script src="qrcode-gen.js"></script>
   <script src="app.js"></script>
 </body>
